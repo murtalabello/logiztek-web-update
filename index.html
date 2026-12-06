@@ -142,9 +142,15 @@
       color: var(--ink);
     }
     nav { display: flex; align-items: center; gap: 28px; }
-    nav a { text-decoration: none; font-size: 14px; font-weight: 600; }
+    nav a { text-decoration: none; font-size: 14px; font-weight: 600; padding-bottom: 4px; transition: color .15s ease, box-shadow .15s ease; }
     nav > a:nth-child(1):hover { color: var(--cloud); }
     nav > a:nth-child(2):hover { color: var(--books); }
+    nav > a:nth-child(3):hover { color: var(--equip); }
+    nav > a:nth-child(4):hover { color: var(--growth); }
+    nav a[data-tab="cloud"][aria-selected="true"] { color: var(--cloud); box-shadow: inset 0 -2px 0 var(--cloud); }
+    nav a[data-tab="bookkeeping"][aria-selected="true"] { color: var(--books); box-shadow: inset 0 -2px 0 var(--books); }
+    nav a[data-tab="equipment"][aria-selected="true"] { color: var(--equip); box-shadow: inset 0 -2px 0 var(--equip); }
+    nav a[data-tab="growth"][aria-selected="true"] { color: var(--growth); box-shadow: inset 0 -2px 0 var(--growth); }
 
     .header-socials {
       display: flex;
@@ -562,15 +568,6 @@
     nav > a:nth-child(3):hover { color: var(--equip); }
     nav > a:nth-child(4):hover { color: var(--growth); }
 
-    /* Hero sub-nav teaser line */
-    .hero-subnav {
-      margin: 18px 0 0;
-      font: 600 13px/1.6 "IBM Plex Mono", monospace;
-      color: var(--muted);
-    }
-    .hero-subnav a { text-decoration: underline; text-underline-offset: 3px; }
-    .hero-subnav a:hover { color: var(--cloud); }
-
     /* Card lift on hover */
     .service-card { transition: transform .25s ease, box-shadow .25s ease; }
     .service-card:hover { transform: translateY(-6px); box-shadow: 0 22px 46px rgba(0,0,0,.22); }
@@ -740,25 +737,6 @@
       .quiz-card { flex-direction: column; align-items: flex-start; }
     }
 
-    /* Tab bar */
-    .tab-bar {
-      display: flex; flex-wrap: wrap; gap: 10px;
-      padding: 32px 0 0;
-    }
-    .tab-pill {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 12px 22px; border-radius: 999px;
-      border: 1px solid var(--line-strong);
-      background: var(--surface); color: var(--muted);
-      font: 700 13px/1 "IBM Plex Mono", monospace; letter-spacing: .04em; text-transform: uppercase;
-      text-decoration: none; transition: all .2s ease;
-    }
-    .tab-pill:hover { color: var(--ink); border-color: var(--ink); transform: translateY(-1px); }
-    .tab-pill[data-tab="cloud"][aria-selected="true"] { background: var(--cloud); border-color: var(--cloud); color: #fff; }
-    .tab-pill[data-tab="bookkeeping"][aria-selected="true"] { background: var(--books); border-color: var(--books); color: #fff; }
-    .tab-pill[data-tab="equipment"][aria-selected="true"] { background: var(--equip); border-color: var(--equip); color: #fff; }
-    .tab-pill[data-tab="growth"][aria-selected="true"] { background: var(--growth); border-color: var(--growth); color: #fff; }
-
     /* Tabbed sections: progressive enhancement — only hidden once .js-tabs is present */
     .js-tabs .track { display: none; }
     .js-tabs .track.active { display: block; animation: tabFade .4s ease; }
@@ -799,7 +777,7 @@
     }
     .card-more a { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
     .card-expand[aria-expanded="true"] + .card-more {
-      max-height: 120px; opacity: 1; margin-top: 14px !important;
+      max-height: 220px; opacity: 1; margin-top: 14px !important;
     }
   </style>
 </head>
@@ -807,11 +785,11 @@
 
   <header class="shell topbar">
     <a class="tagline" href="#top">Logiztek. Built to scale.</a>
-    <nav aria-label="Primary navigation">
-      <a href="#cloud">Cloud &amp; IT</a>
-      <a href="#bookkeeping">Bookkeeping</a>
-      <a href="#equipment">Equipment</a>
-      <a href="#growth">Growth</a>
+    <nav aria-label="Primary navigation" role="tablist">
+      <a href="#cloud" data-tab="cloud" role="tab" aria-selected="true">Cloud &amp; IT</a>
+      <a href="#bookkeeping" data-tab="bookkeeping" role="tab" aria-selected="false">Bookkeeping</a>
+      <a href="#equipment" data-tab="equipment" role="tab" aria-selected="false">Equipment</a>
+      <a href="#growth" data-tab="growth" role="tab" aria-selected="false">Growth</a>
       <span class="header-socials" aria-label="Follow Logiztek">
         <a class="social-link whatsapp" href="https://whatsapp.com/channel/0029Vb7V7QNIHphKqlEUrF14" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
           <svg viewBox="0 0 24 24"><path d="M12.04 2a9.84 9.84 0 0 0-8.46 14.86L2.05 22l5.28-1.49A9.98 9.98 0 0 0 12.04 22 9.96 9.96 0 0 0 22 12.04 10 10 0 0 0 12.04 2Zm0 18.3a8.26 8.26 0 0 1-4.21-1.15l-.3-.18-3.13.88.89-3.05-.2-.32A8.18 8.18 0 0 1 3.78 12a8.27 8.27 0 1 1 8.26 8.3Zm4.53-6.19c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.57.12-.16.25-.64.8-.78.97-.14.16-.29.18-.54.06-1.47-.73-2.43-1.3-3.4-2.96-.26-.44.26-.41.73-1.36.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.57-.43h-.48c-.16 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.75 1.58.68 2.2.74 2.99.62.48-.07 1.47-.6 1.68-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg>
@@ -841,11 +819,6 @@
       <div class="hero-content">
         <h1 id="hero-title">Two disciplines. <span class="steady">One steady business.</span></h1>
         <p>IT infrastructure that runs reliably. Books that stay clean. Each service has its own dedicated focus, specialist team, and clear next step — scoped the same way for a single project or a standing contract.</p>
-        <div class="actions">
-          <a class="button cloud-btn" href="#cloud">Cloud &amp; IT Infrastructure <span aria-hidden="true">↓</span></a>
-          <a class="button books-btn" href="#bookkeeping">Bookkeeping <span aria-hidden="true">↓</span></a>
-        </div>
-        <p class="hero-subnav">Also underway: <a href="#equipment">hardware &amp; equipment sourcing</a> and <a href="#growth">small-business growth support</a>.</p>
       </div>
 
       <div class="hero-aside">
@@ -891,14 +864,6 @@
       </div>
     </section>
 
-    <!-- Section tabs -->
-    <nav class="shell tab-bar" role="tablist" aria-label="Service sections">
-      <a href="#cloud" class="tab-pill" data-tab="cloud" role="tab" aria-selected="true">Cloud &amp; IT</a>
-      <a href="#bookkeeping" class="tab-pill" data-tab="bookkeeping" role="tab" aria-selected="false">Bookkeeping</a>
-      <a href="#equipment" class="tab-pill" data-tab="equipment" role="tab" aria-selected="false">Equipment</a>
-      <a href="#growth" class="tab-pill" data-tab="growth" role="tab" aria-selected="false">Growth</a>
-    </nav>
-
     <!-- Cloud Track -->
     <section class="track cloud-track" id="cloud">
       <!-- Foolproof Floating Background Video -->
@@ -934,44 +899,44 @@
           <article class="service-card">
             <span class="num">01</span>
             <h3>Cloud Architecture</h3>
-            <p>Cloud-agnostic landing zones and migrations across any cloud, built for real compliance and scale across your entire IT infrastructure.</p>
+            <p class="card-teaser">Landing zones and migrations, built for compliance and scale.</p>
           <button class="card-expand" type="button" aria-expanded="false"><span class="plus">+</span> More detail</button>
-            <p class="card-more">Have a specific need here? <a href="#contact-cloud">Reach out directly</a> and we will scope it with you.</p>
+            <p class="card-more">Cloud-agnostic landing zones and migrations across any cloud, built for real compliance and scale across your entire IT infrastructure. <a href="#contact-cloud">Reach out directly</a> if you want to talk specifics.</p>
           </article>
           <article class="service-card">
             <span class="num">02</span>
             <h3>DevSecOps &amp; CI/CD</h3>
-            <p>Automated pipelines with testing, security scanning, release controls, and rollback built into the delivery flow.</p>
+            <p class="card-teaser">Automated pipelines with security and rollback built in.</p>
           <button class="card-expand" type="button" aria-expanded="false"><span class="plus">+</span> More detail</button>
-            <p class="card-more">Have a specific need here? <a href="#contact-cloud">Reach out directly</a> and we will scope it with you.</p>
+            <p class="card-more">Automated pipelines with testing, security scanning, release controls, and rollback built into the delivery flow. <a href="#contact-cloud">Reach out directly</a> if you want to talk specifics.</p>
           </article>
           <article class="service-card">
             <span class="num">03</span>
             <h3>Platform Engineering</h3>
-            <p>Kubernetes and infrastructure-as-code foundations that keep environments consistent and reliable.</p>
+            <p class="card-teaser">Kubernetes and IaC foundations that keep environments reliable.</p>
           <button class="card-expand" type="button" aria-expanded="false"><span class="plus">+</span> More detail</button>
-            <p class="card-more">Have a specific need here? <a href="#contact-cloud">Reach out directly</a> and we will scope it with you.</p>
+            <p class="card-more">Kubernetes and infrastructure-as-code foundations that keep environments consistent and reliable. <a href="#contact-cloud">Reach out directly</a> if you want to talk specifics.</p>
           </article>
           <article class="service-card">
             <span class="num">04</span>
             <h3>Security &amp; Compliance</h3>
-            <p>Vulnerability management, secrets hygiene, identity controls, and audit-ready practices for regulated teams.</p>
+            <p class="card-teaser">Vulnerability management and audit-ready practices for regulated teams.</p>
           <button class="card-expand" type="button" aria-expanded="false"><span class="plus">+</span> More detail</button>
-            <p class="card-more">Have a specific need here? <a href="#contact-cloud">Reach out directly</a> and we will scope it with you.</p>
+            <p class="card-more">Vulnerability management, secrets hygiene, identity controls, and audit-ready practices for regulated teams. <a href="#contact-cloud">Reach out directly</a> if you want to talk specifics.</p>
           </article>
           <article class="service-card">
             <span class="num">05</span>
             <h3>AI &amp; Automation</h3>
-            <p>AI and machine-learning services from any cloud — wired into real pipelines to solve repetitive work effectively.</p>
+            <p class="card-teaser">AI and ML wired into real pipelines, not demos.</p>
           <button class="card-expand" type="button" aria-expanded="false"><span class="plus">+</span> More detail</button>
-            <p class="card-more">Have a specific need here? <a href="#contact-cloud">Reach out directly</a> and we will scope it with you.</p>
+            <p class="card-more">AI and machine-learning services from any cloud — wired into real pipelines to solve repetitive work effectively. <a href="#contact-cloud">Reach out directly</a> if you want to talk specifics.</p>
           </article>
           <article class="service-card">
             <span class="num">06</span>
             <h3>Managed IT &amp; Support</h3>
-            <p>Helpdesk, Microsoft 365, Google Workspace, SAP security, and ServiceNow support — scaled to the way your team actually works.</p>
+            <p class="card-teaser">Helpdesk and systems support, scaled to your team.</p>
           <button class="card-expand" type="button" aria-expanded="false"><span class="plus">+</span> More detail</button>
-            <p class="card-more">Have a specific need here? <a href="#contact-cloud">Reach out directly</a> and we will scope it with you.</p>
+            <p class="card-more">Helpdesk, Microsoft 365, Google Workspace, SAP security, and ServiceNow support — scaled to the way your team actually works. <a href="#contact-cloud">Reach out directly</a> if you want to talk specifics.</p>
           </article>
           <article class="service-card feature">
             <div class="content">
@@ -1038,44 +1003,44 @@
           <article class="service-card">
             <span class="num">01</span>
             <h3>Monthly Bookkeeping</h3>
-            <p>Ongoing transaction categorization and general-ledger care, organized on a predictable monthly rhythm.</p>
+            <p class="card-teaser">Transaction categorization and ledger care, every month.</p>
           <button class="card-expand" type="button" aria-expanded="false"><span class="plus">+</span> More detail</button>
-            <p class="card-more">Have a specific need here? <a href="#contact-bookkeeping">Reach out directly</a> and we will scope it with you.</p>
+            <p class="card-more">Ongoing transaction categorization and general-ledger care, organized on a predictable monthly rhythm. <a href="#contact-bookkeeping">Reach out directly</a> if you want to talk specifics.</p>
           </article>
           <article class="service-card">
             <span class="num">02</span>
             <h3>Bank Reconciliation</h3>
-            <p>Accounts matched carefully so your books reflect what actually moved through the business without errors.</p>
+            <p class="card-teaser">Accounts matched carefully so your books stay accurate.</p>
           <button class="card-expand" type="button" aria-expanded="false"><span class="plus">+</span> More detail</button>
-            <p class="card-more">Have a specific need here? <a href="#contact-bookkeeping">Reach out directly</a> and we will scope it with you.</p>
+            <p class="card-more">Accounts matched carefully so your books reflect what actually moved through the business without errors. <a href="#contact-bookkeeping">Reach out directly</a> if you want to talk specifics.</p>
           </article>
           <article class="service-card">
             <span class="num">03</span>
             <h3>Financial Reporting</h3>
-            <p>Profit &amp; Loss and Balance Sheet reporting that gives you a clean monthly view of performance and position.</p>
+            <p class="card-teaser">P&amp;L and Balance Sheet reporting, every month.</p>
           <button class="card-expand" type="button" aria-expanded="false"><span class="plus">+</span> More detail</button>
-            <p class="card-more">Have a specific need here? <a href="#contact-bookkeeping">Reach out directly</a> and we will scope it with you.</p>
+            <p class="card-more">Profit &amp; Loss and Balance Sheet reporting that gives you a clean monthly view of performance and position. <a href="#contact-bookkeeping">Reach out directly</a> if you want to talk specifics.</p>
           </article>
           <article class="service-card">
             <span class="num">04</span>
             <h3>Payroll Support</h3>
-            <p>Organized payroll and contractor tracking for the records that support prompt W-2 and 1099 reporting.</p>
+            <p class="card-teaser">Payroll and contractor tracking, ready for W-2/1099 season.</p>
           <button class="card-expand" type="button" aria-expanded="false"><span class="plus">+</span> More detail</button>
-            <p class="card-more">Have a specific need here? <a href="#contact-bookkeeping">Reach out directly</a> and we will scope it with you.</p>
+            <p class="card-more">Organized payroll and contractor tracking for the records that support prompt W-2 and 1099 reporting. <a href="#contact-bookkeeping">Reach out directly</a> if you want to talk specifics.</p>
           </article>
           <article class="service-card">
             <span class="num">05</span>
             <h3>Cleanup &amp; Catch-up</h3>
-            <p>Behind on the books? Past transactions are reviewed and brought forward through a separately scoped cleanup plan.</p>
+            <p class="card-teaser">Behind on the books? We bring you current.</p>
           <button class="card-expand" type="button" aria-expanded="false"><span class="plus">+</span> More detail</button>
-            <p class="card-more">Have a specific need here? <a href="#contact-bookkeeping">Reach out directly</a> and we will scope it with you.</p>
+            <p class="card-more">Behind on the books? Past transactions are reviewed and brought forward through a separately scoped cleanup plan. <a href="#contact-bookkeeping">Reach out directly</a> if you want to talk specifics.</p>
           </article>
           <article class="service-card">
             <span class="num">06</span>
             <h3>QuickBooks Setup</h3>
-            <p>QuickBooks Online setup and chart-of-accounts structure that fits the way your business earns and spends.</p>
+            <p class="card-teaser">QuickBooks Online setup, built around how you earn.</p>
           <button class="card-expand" type="button" aria-expanded="false"><span class="plus">+</span> More detail</button>
-            <p class="card-more">Have a specific need here? <a href="#contact-bookkeeping">Reach out directly</a> and we will scope it with you.</p>
+            <p class="card-more">QuickBooks Online setup and chart-of-accounts structure that fits the way your business earns and spends. <a href="#contact-bookkeeping">Reach out directly</a> if you want to talk specifics.</p>
           </article>
           <article class="service-card feature">
             <div class="content">
@@ -1135,30 +1100,30 @@
           <article class="service-card">
             <span class="num">01</span>
             <h3>Compute &amp; Server Hardware</h3>
-            <p>Enterprise servers and compute nodes sourced for the workloads you're actually running — new, refurbished, or somewhere in between.</p>
+            <p class="card-teaser">Servers and compute nodes, new or refurbished.</p>
           <button class="card-expand" type="button" aria-expanded="false"><span class="plus">+</span> More detail</button>
-            <p class="card-more">Have a specific need here? <a href="#contact-equipment">Reach out directly</a> and we will scope it with you.</p>
+            <p class="card-more">Enterprise servers and compute nodes sourced for the workloads you're actually running — new, refurbished, or somewhere in between. <a href="#contact-equipment">Reach out directly</a> if you want to talk specifics.</p>
           </article>
           <article class="service-card">
             <span class="num">02</span>
             <h3>Networking &amp; Security Appliances</h3>
-            <p>Switches, firewalls, and the networking layer underneath it all, specified to match your architecture.</p>
+            <p class="card-teaser">Switches and firewalls, specified to match your architecture.</p>
           <button class="card-expand" type="button" aria-expanded="false"><span class="plus">+</span> More detail</button>
-            <p class="card-more">Have a specific need here? <a href="#contact-equipment">Reach out directly</a> and we will scope it with you.</p>
+            <p class="card-more">Switches, firewalls, and the networking layer underneath it all, specified to match your architecture. <a href="#contact-equipment">Reach out directly</a> if you want to talk specifics.</p>
           </article>
           <article class="service-card">
             <span class="num">03</span>
             <h3>Storage &amp; Backup Systems</h3>
-            <p>Storage arrays and backup hardware scoped for how much data you actually need to keep safe.</p>
+            <p class="card-teaser">Storage and backup, scoped to what you need to protect.</p>
           <button class="card-expand" type="button" aria-expanded="false"><span class="plus">+</span> More detail</button>
-            <p class="card-more">Have a specific need here? <a href="#contact-equipment">Reach out directly</a> and we will scope it with you.</p>
+            <p class="card-more">Storage arrays and backup hardware scoped for how much data you actually need to keep safe. <a href="#contact-equipment">Reach out directly</a> if you want to talk specifics.</p>
           </article>
           <article class="service-card">
             <span class="num">04</span>
             <h3>Decommission, Resale &amp; Trade-In</h3>
-            <p>Retiring old hardware? We help assess, decommission, and recover value from equipment you no longer need.</p>
+            <p class="card-teaser">Retiring old hardware? We help you recover its value.</p>
           <button class="card-expand" type="button" aria-expanded="false"><span class="plus">+</span> More detail</button>
-            <p class="card-more">Have a specific need here? <a href="#contact-equipment">Reach out directly</a> and we will scope it with you.</p>
+            <p class="card-more">Retiring old hardware? We help assess, decommission, and recover value from equipment you no longer need. <a href="#contact-equipment">Reach out directly</a> if you want to talk specifics.</p>
           </article>
           <article class="service-card feature">
             <div class="content">
@@ -1221,37 +1186,37 @@
           <article class="service-card">
             <span class="num">01</span>
             <h3>Business Training &amp; Workshops</h3>
-            <p>Practical sessions on running the business side of a business — operations, financial literacy, and the systems that keep a small business organized as it grows.</p>
+            <p class="card-teaser">Practical sessions on running the business side of the business.</p>
           <button class="card-expand" type="button" aria-expanded="false"><span class="plus">+</span> More detail</button>
-            <p class="card-more">Have a specific need here? <a href="#contact-growth">Reach out directly</a> and we will scope it with you.</p>
+            <p class="card-more">Practical sessions on running the business side of a business — operations, financial literacy, and the systems that keep a small business organized as it grows. <a href="#contact-growth">Reach out directly</a> if you want to talk specifics.</p>
           </article>
           <article class="service-card">
             <span class="num">02</span>
             <h3>Financial Readiness Guidance</h3>
-            <p>Help getting your financials, records, and documentation in shape for lenders, investors, or grant applications — readiness work, not a financial product.</p>
+            <p class="card-teaser">Get your financials in shape for lenders or investors.</p>
           <button class="card-expand" type="button" aria-expanded="false"><span class="plus">+</span> More detail</button>
-            <p class="card-more">Have a specific need here? <a href="#contact-growth">Reach out directly</a> and we will scope it with you.</p>
+            <p class="card-more">Help getting your financials, records, and documentation in shape for lenders, investors, or grant applications — readiness work, not a financial product. <a href="#contact-growth">Reach out directly</a> if you want to talk specifics.</p>
           </article>
           <article class="service-card">
             <span class="num">03</span>
             <h3>Government &amp; Grant Contracting Support</h3>
-            <p>Guidance on public-sector and grant-funded opportunities, from eligibility basics to getting your paperwork and bookkeeping audit-ready.</p>
+            <p class="card-teaser">Guidance on public-sector and grant-funded opportunities.</p>
           <button class="card-expand" type="button" aria-expanded="false"><span class="plus">+</span> More detail</button>
-            <p class="card-more">Have a specific need here? <a href="#contact-growth">Reach out directly</a> and we will scope it with you.</p>
+            <p class="card-more">Guidance on public-sector and grant-funded opportunities, from eligibility basics to getting your paperwork and bookkeeping audit-ready. <a href="#contact-growth">Reach out directly</a> if you want to talk specifics.</p>
           </article>
           <article class="service-card">
             <span class="num">04</span>
             <h3>International Market Readiness</h3>
-            <p>Support for businesses expanding beyond their home market — the financial and operational groundwork that cross-border growth requires.</p>
+            <p class="card-teaser">The groundwork for expanding beyond your home market.</p>
           <button class="card-expand" type="button" aria-expanded="false"><span class="plus">+</span> More detail</button>
-            <p class="card-more">Have a specific need here? <a href="#contact-growth">Reach out directly</a> and we will scope it with you.</p>
+            <p class="card-more">Support for businesses expanding beyond their home market — the financial and operational groundwork that cross-border growth requires. <a href="#contact-growth">Reach out directly</a> if you want to talk specifics.</p>
           </article>
           <article class="service-card">
             <span class="num">05</span>
             <h3>Need a Loan to Jump-Start Your Business?</h3>
-            <p>If startup capital or working capital is what's standing between you and your next step, we help connect small business owners with financing options suited to where they are.</p>
+            <p class="card-teaser">Connecting small business owners with the right financing options.</p>
           <button class="card-expand" type="button" aria-expanded="false"><span class="plus">+</span> More detail</button>
-            <p class="card-more">Tell us what you need financing for and where things stand, and we'll point you to the right option — <a href="#contact-growth">reach out directly</a>.</p>
+            <p class="card-more">If startup capital or working capital is what's standing between you and your next step, we help connect small business owners with financing options suited to where they are. <a href="#contact-growth">Reach out directly</a> and tell us what you need financing for and where things stand.</p>
           </article>
           <article class="service-card feature">
             <div class="content">
@@ -1670,7 +1635,7 @@
           var el = document.getElementById(t);
           if (el) el.classList.toggle('active', t === id);
         });
-        document.querySelectorAll('.tab-pill').forEach(function (pill) {
+        document.querySelectorAll('[data-tab]').forEach(function (pill) {
           var isCurrent = pill.getAttribute('data-tab') === id;
           pill.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
         });
