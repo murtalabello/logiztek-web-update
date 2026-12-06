@@ -6,3 +6,4 @@ wrangler.toml
 worker.js
 functions/
 .assetsignore
+tools/

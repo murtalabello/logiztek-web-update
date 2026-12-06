@@ -1,0 +1,736 @@
+<!doctype html>
+<!-- Logiztek homepage. GENERATED FILE: edit tools/site-build/ (template.html, site.js, build.py) and run python3 tools/site-build/build.py -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <script>
+    // Runs before first paint: enables JS-only layout (tabs, explorer, modals),
+    // applies a saved light/dark choice, and sets the visitor's region
+    // (saved choice, else a best guess from the browser's time zone).
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js-tabs');
+      try {
+        var t = localStorage.getItem('logiztek-theme');
+        if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+      } catch (e) {}
+      var r = null;
+      try { r = localStorage.getItem('logiztek-region'); } catch (e) {}
+      if (!r) {
+        var tz = '';
+        try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+        if (tz === 'Africa/Lagos') r = 'ng';
+        else if (tz === 'Europe/London' || tz === 'Europe/Belfast') r = 'gb';
+        else if (/^America\/(Toronto|Montreal|Vancouver|Edmonton|Winnipeg|Regina|Halifax|St_Johns|Moncton|Glace_Bay|Goose_Bay|Whitehorse|Dawson|Dawson_Creek|Fort_Nelson|Creston|Yellowknife|Inuvik|Cambridge_Bay|Rankin_Inlet|Resolute|Iqaluit|Atikokan|Swift_Current|Nipigon|Thunder_Bay|Rainy_River|Pangnirtung)$/.test(tz)) r = 'ca';
+        else if (/^America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Juneau|Sitka|Metlakatla|Yakutat|Nome|Adak|Boise|Detroit|Menominee|Indiana\/.+|Kentucky\/.+|North_Dakota\/.+)$/.test(tz) || tz === 'Pacific/Honolulu' || /^US\//.test(tz)) r = 'us';
+        else r = tz ? 'intl' : 'us';
+      }
+      d.setAttribute('data-region', r);
+    }());
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="Logiztek provides cloud engineering, DevSecOps, managed IT, monthly bookkeeping, payroll support, Medicaid-ready records, IT equipment sourcing (launching soon), and small-business growth support including business loan connections — scoped for projects of any size." />
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <title>Logiztek — Cloud &amp; IT, Bookkeeping, Equipment and Small-Business Growth</title>
+
+  <style>
+    /* =========================================================
+       Design tokens
+       ========================================================= */
+    :root {
+      --bg: #ffffff;
+      --bg-alt: #f4f6f5;
+      --ink: #0f1513;
+      --ink-2: #27312d;
+      --muted: #56625d;
+      --line: #e1e6e3;
+      --line-strong: #c5cec9;
+      --danger: #b42318;
+
+      --cloud: #00796d;  --cloud-soft: #e2f3f0;
+      --books: #b8481a;  --books-soft: #fbece3;
+      --equip: #1f5fa8;  --equip-soft: #e6eef8;
+      --growth: #6a4a9e; --growth-soft: #efe9f7;
+
+      --shadow-sm: 0 1px 2px rgba(15, 21, 19, .06);
+      --shadow: 0 10px 28px rgba(15, 21, 19, .09);
+      --shadow-lg: 0 24px 64px rgba(15, 21, 19, .18);
+      --radius: 10px;
+      --header-h: 68px;
+      --list-w: 330px;
+      color-scheme: light;
+    }
+    html[data-theme="dark"] {
+      --bg: #0c1311; --bg-alt: #121b18; --ink: #eef3f1; --ink-2: #d4ded9; --muted: #a2b0aa;
+      --line: #223029; --line-strong: #35463f; --danger: #ff8a7a;
+      --cloud: #5fd3bf; --cloud-soft: #12302b; --books: #ff9a63; --books-soft: #3a2216;
+      --equip: #82b4f0; --equip-soft: #16263a; --growth: #bb9df0; --growth-soft: #251c38;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,.4); --shadow: 0 10px 28px rgba(0,0,0,.45); --shadow-lg: 0 24px 64px rgba(0,0,0,.6);
+      color-scheme: dark;
+    }
+    @media (prefers-color-scheme: dark) {
+      html:not([data-theme="light"]) {
+        --bg: #0c1311; --bg-alt: #121b18; --ink: #eef3f1; --ink-2: #d4ded9; --muted: #a2b0aa;
+        --line: #223029; --line-strong: #35463f; --danger: #ff8a7a;
+        --cloud: #5fd3bf; --cloud-soft: #12302b; --books: #ff9a63; --books-soft: #3a2216;
+        --equip: #82b4f0; --equip-soft: #16263a; --growth: #bb9df0; --growth-soft: #251c38;
+        --shadow-sm: 0 1px 2px rgba(0,0,0,.4); --shadow: 0 10px 28px rgba(0,0,0,.45); --shadow-lg: 0 24px 64px rgba(0,0,0,.6);
+        color-scheme: dark;
+      }
+    }
+    [data-track="cloud"]       { --accent: var(--cloud);  --accent-soft: var(--cloud-soft); }
+    [data-track="bookkeeping"] { --accent: var(--books);  --accent-soft: var(--books-soft); }
+    [data-track="equipment"]   { --accent: var(--equip);  --accent-soft: var(--equip-soft); }
+    [data-track="growth"]      { --accent: var(--growth); --accent-soft: var(--growth-soft); }
+
+    /* =========================================================
+       Base
+       ========================================================= */
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font: 400 16px/1.6 "Archivo", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+    }
+    html.modal-open, html.modal-open body { overflow: hidden; }
+    a { color: inherit; }
+    img, svg, video { display: block; }
+    button { font: inherit; color: inherit; }
+    :focus-visible { outline: 3px solid var(--accent, var(--cloud)); outline-offset: 2px; border-radius: 4px; }
+    .shell { width: min(1240px, calc(100% - 48px)); margin-inline: auto; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    .eyebrow { font: 600 12px/1.3 "IBM Plex Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
+    .icon { width: 16px; height: 16px; flex: none; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 44px; padding: 0 20px; border-radius: 8px; border: 1px solid transparent;
+      font: 600 15px/1 "Archivo", sans-serif; text-decoration: none; cursor: pointer; white-space: nowrap;
+      transition: background-color .15s ease, border-color .15s ease, color .15s ease, transform .15s ease;
+    }
+    .btn .icon { transition: transform .15s ease; }
+    .btn:hover .icon { transform: translateX(3px); }
+    .btn-primary { background: var(--ink); color: var(--bg); }
+    .btn-primary:hover { background: var(--ink-2); }
+    .btn-accent { background: var(--accent, var(--ink)); color: #fff; }
+    html[data-theme="dark"] .btn-accent { color: #0c1311; }
+    @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .btn-accent { color: #0c1311; } }
+    .btn-accent:hover { filter: brightness(1.08); }
+    .btn-outline { background: transparent; color: var(--ink); border-color: var(--line-strong); }
+    .btn-outline:hover { border-color: var(--ink); }
+    .btn-sm { min-height: 38px; padding: 0 14px; font-size: 14px; }
+    .link-arrow { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; text-decoration: none; color: var(--accent, var(--ink)); }
+    .link-arrow:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    /* =========================================================
+       Utility bar (region · language · contact)
+       ========================================================= */
+    .utility { background: var(--bg-alt); border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+    .utility .shell { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 38px; }
+    .utility a { text-decoration: none; }
+    .utility a:hover { color: var(--ink); }
+    .util-left, .util-right { display: flex; align-items: center; gap: 18px; }
+    .util-right .divider { width: 1px; height: 16px; background: var(--line-strong); }
+    .locale-btn {
+      display: inline-flex; align-items: center; gap: 7px; padding: 5px 8px; margin: 0 -8px;
+      background: none; border: 0; border-radius: 6px; color: var(--ink-2); font-weight: 600; font-size: 13px; cursor: pointer;
+    }
+    .locale-btn:hover { background: var(--line); }
+    .social-mini { display: inline-flex; gap: 10px; }
+    .social-mini svg { width: 15px; height: 15px; fill: currentColor; }
+
+    /* =========================================================
+       Main header + services mega-menus
+       ========================================================= */
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      background: var(--bg); border-bottom: 1px solid var(--line);
+      transition: box-shadow .2s ease;
+    }
+    .site-header.is-scrolled { box-shadow: var(--shadow); }
+    .header-inner { display: flex; align-items: center; gap: 28px; height: var(--header-h); }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); flex: none; }
+    .brand-mark .m1 { fill: var(--cloud); } .brand-mark .m2 { fill: var(--books); }
+    .brand-mark .m3 { fill: var(--equip); } .brand-mark .m4 { fill: var(--growth); }
+    .brand-name { font-weight: 800; font-size: 21px; letter-spacing: -.02em; }
+    .brand-tag { font: 500 11px "IBM Plex Mono", monospace; color: var(--muted); letter-spacing: .03em; padding-left: 10px; border-left: 1px solid var(--line); }
+
+    .main-nav { display: flex; align-items: stretch; height: 100%; }
+    .nav-trigger {
+      position: relative; display: inline-flex; align-items: center; gap: 6px; height: 100%; padding: 0 14px;
+      background: none; border: 0; cursor: pointer; font-weight: 600; font-size: 15px; color: var(--ink);
+    }
+    .nav-trigger .icon { width: 14px; height: 14px; color: var(--muted); transition: transform .2s ease; }
+    .nav-trigger::after {
+      content: ""; position: absolute; left: 14px; right: 14px; bottom: -1px; height: 3px;
+      background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .2s ease;
+    }
+    .nav-trigger:hover::after, .nav-trigger[aria-expanded="true"]::after, .nav-trigger.is-current::after { transform: scaleX(1); }
+    .nav-trigger[aria-expanded="true"] .icon { transform: rotate(180deg); color: var(--accent); }
+    .header-actions { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+    .icon-btn {
+      display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+      background: none; border: 1px solid var(--line); color: var(--ink); cursor: pointer;
+    }
+    .icon-btn:hover { border-color: var(--line-strong); background: var(--bg-alt); }
+    .icon-btn svg { width: 18px; height: 18px; }
+    .theme-toggle .icon-sun { display: none; }
+    html[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+    html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+    @media (prefers-color-scheme: dark) {
+      html:not([data-theme="light"]) .theme-toggle .icon-sun { display: block; }
+      html:not([data-theme="light"]) .theme-toggle .icon-moon { display: none; }
+    }
+    .menu-btn { display: none; }
+
+    .mega {
+      position: absolute; left: 0; right: 0; top: 100%;
+      background: var(--bg); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+      box-shadow: var(--shadow-lg); display: none;
+    }
+    .mega.is-open { display: block; animation: drop .18s ease; }
+    @keyframes drop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+    .mega-inner { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 56px; padding: 36px 0 40px; }
+    .mega-intro { border-left: 3px solid var(--accent); padding-left: 20px; }
+    .mega-intro h3 { margin: 0 0 8px; font-size: 22px; line-height: 1.2; letter-spacing: -.01em; }
+    .mega-intro p { margin: 0 0 18px; color: var(--muted); font-size: 15px; }
+    .mega-intro .links { display: grid; gap: 10px; }
+    .mega-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 28px; align-content: start; margin: 0; padding: 0; list-style: none; }
+    .mega-list a { display: block; padding: 12px 14px; border-radius: 8px; text-decoration: none; border-left: 2px solid transparent; }
+    .mega-list a:hover, .mega-list a:focus-visible { background: var(--bg-alt); border-left-color: var(--accent); }
+    .mega-list strong { display: block; font-size: 15px; font-weight: 650; color: var(--ink); }
+    .mega-list span { display: block; margin-top: 2px; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
+    .soon { display: inline-block; margin-left: 6px; padding: 2px 7px; border-radius: 999px; font: 600 10.5px/1.4 "IBM Plex Mono", monospace; letter-spacing: .04em; text-transform: uppercase; color: var(--equip); background: var(--equip-soft); vertical-align: 2px; }
+    .scrim { position: fixed; inset: 0; z-index: 40; background: rgba(8, 12, 10, .35); display: none; }
+    .scrim.is-on { display: block; }
+
+    /* Mobile drawer */
+    .drawer {
+      position: fixed; inset: 0; z-index: 90; background: var(--bg); display: none; flex-direction: column;
+      overflow-y: auto; -webkit-overflow-scrolling: touch;
+    }
+    .drawer.is-open { display: flex; }
+    .drawer-head { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); padding: 0 20px; border-bottom: 1px solid var(--line); flex: none; }
+    .drawer-body { padding: 8px 20px 32px; }
+    .drawer-group { border-bottom: 1px solid var(--line); }
+    .drawer-toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 18px 0; background: none; border: 0; font-weight: 700; font-size: 18px; cursor: pointer; text-align: left; }
+    .drawer-toggle .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); margin-right: 10px; display: inline-block; }
+    .drawer-toggle .icon { transition: transform .2s ease; }
+    .drawer-toggle[aria-expanded="true"] .icon { transform: rotate(180deg); }
+    .drawer-list { list-style: none; margin: 0; padding: 0 0 14px 19px; display: none; }
+    .drawer-toggle[aria-expanded="true"] + .drawer-list { display: block; }
+    .drawer-list a { display: block; padding: 9px 0; text-decoration: none; color: var(--ink-2); font-size: 15.5px; }
+    .drawer-list a.all { color: var(--accent); font-weight: 600; }
+    .drawer-actions { display: grid; gap: 12px; margin-top: 24px; }
+
+    /* =========================================================
+       Hero
+       ========================================================= */
+    .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+    .hero .video-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+    .hero .video-bg video { width: 100%; height: 100%; object-fit: cover; opacity: .14; }
+    html[data-theme="dark"] .hero .video-bg video { opacity: .09; }
+    @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .hero .video-bg video { opacity: .09; } }
+    .hero .video-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--bg) 30%, transparent 85%); opacity: .9; }
+    .hero-inner { position: relative; z-index: 1; padding: 84px 0 80px; max-width: 800px; }
+    .hero-kicker { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .hero-kicker .dots { display: inline-flex; gap: 5px; }
+    .hero-kicker .dots i { width: 8px; height: 8px; border-radius: 2px; display: block; }
+    .hero h1 { margin: 0; font-size: clamp(40px, 6.2vw, 72px); line-height: 1.02; letter-spacing: -.035em; font-weight: 800; }
+    .hero .lede { margin: 22px 0 0; max-width: 640px; font-size: clamp(17px, 1.6vw, 19px); color: var(--muted); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+
+    /* =========================================================
+       Services: discipline tabs + compact service explorer
+       ========================================================= */
+    .services { background: var(--bg-alt); padding: 72px 0 88px; scroll-margin-top: calc(var(--header-h) + 8px); }
+    .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; margin-bottom: 26px; }
+    .section-head h2 { margin: 0; font-size: clamp(28px, 3.2vw, 40px); line-height: 1.1; letter-spacing: -.025em; }
+    .section-head p { margin: 0; color: var(--muted); max-width: 460px; }
+
+    .disc-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 36px; }
+    .disc-tab {
+      position: relative; display: block; padding: 16px 18px 15px; border-radius: var(--radius);
+      background: var(--bg); border: 1px solid var(--line); text-decoration: none; color: var(--ink);
+      transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+    }
+    .disc-tab::before { content: ""; position: absolute; left: -1px; right: -1px; top: -1px; height: 3px; border-radius: var(--radius) var(--radius) 0 0; background: var(--accent); opacity: 0; transition: opacity .15s ease; }
+    .disc-tab:hover { border-color: var(--line-strong); transform: translateY(-1px); }
+    .disc-tab[aria-selected="true"] { border-color: var(--accent); box-shadow: var(--shadow); }
+    .disc-tab[aria-selected="true"]::before { opacity: 1; }
+    .disc-tab strong { display: flex; align-items: center; gap: 9px; font-size: 16px; }
+    .disc-tab strong i { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); flex: none; }
+    .disc-tab span.desc { display: block; margin-top: 4px; font-size: 13.5px; line-height: 1.4; color: var(--muted); }
+
+    .track { scroll-margin-top: calc(var(--header-h) + 16px); }
+    .js-tabs .track { display: none; }
+    .js-tabs .track.active { display: block; animation: fade .25s ease; }
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+    html:not(.js-tabs) .track + .track { margin-top: 64px; }
+
+    .track-intro { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 48px; align-items: end; margin-bottom: 24px; }
+    .track-intro h3 { margin: 0 0 10px; font-size: clamp(24px, 2.5vw, 32px); line-height: 1.15; letter-spacing: -.02em; }
+    .track-intro p { margin: 0; color: var(--muted); max-width: 64ch; }
+    .track-side { display: grid; gap: 16px; justify-items: start; }
+    .track-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .tags-label { font: 600 11px "IBM Plex Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+    .tags li { font: 500 12px/1 "IBM Plex Mono", monospace; padding: 6px 9px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: var(--bg); }
+
+    .notice {
+      display: flex; gap: 12px; align-items: flex-start; padding: 14px 18px; margin-bottom: 18px;
+      background: var(--accent-soft); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 8px; font-size: 14.5px;
+    }
+    .notice .icon { margin-top: 3px; color: var(--accent); }
+    .notice p { margin: 0; }
+    .region-note { display: none; }
+    html[data-region]:not([data-region="us"]) .region-note { display: flex; }
+
+    .explorer {
+      display: grid; grid-template-columns: var(--list-w) minmax(0, 1fr);
+      grid-template-rows: repeat(var(--n), min-content) 1fr;
+      border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-sm);
+      background: linear-gradient(to right, var(--bg-alt) 0 calc(var(--list-w) - 1px), var(--line) calc(var(--list-w) - 1px) var(--list-w), var(--bg) var(--list-w));
+    }
+    .svc-item {
+      grid-column: 1; display: flex; align-items: center; gap: 14px; width: 100%;
+      padding: 15px 18px 15px 17px; background: transparent; border: 0; border-bottom: 1px solid var(--line); border-left: 3px solid transparent;
+      text-align: left; cursor: pointer; transition: background-color .15s ease;
+    }
+    .svc-item:last-of-type { border-bottom: 0; }
+    .svc-item .n { font: 500 12px "IBM Plex Mono", monospace; color: var(--muted); width: 20px; flex: none; }
+    .svc-item .name { flex: 1; font-weight: 600; font-size: 15px; line-height: 1.3; color: var(--ink-2); }
+    .svc-item .icon { color: var(--muted); transition: transform .2s ease, color .2s ease; }
+    .svc-item:hover { background: var(--bg); }
+    .svc-item[aria-selected="true"] { background: var(--bg); border-left-color: var(--accent); }
+    .svc-item[aria-selected="true"] .name { color: var(--ink); }
+    .svc-item[aria-selected="true"] .icon { color: var(--accent); transform: translateX(2px); }
+    .svc-panel { grid-column: 2; grid-row: 1 / -1; display: none; padding: 34px 40px 38px; min-width: 0; }
+    .svc-panel.is-active { display: block; animation: fade .2s ease; }
+    .svc-panel .eyebrow { color: var(--accent); }
+    .svc-panel h4 { margin: 0 0 12px; font-size: clamp(22px, 2.2vw, 28px); line-height: 1.2; letter-spacing: -.015em; }
+    .svc-panel .summary { margin: 0 0 12px; font-size: 17.5px; font-weight: 600; color: var(--ink-2); line-height: 1.5; max-width: 60ch; }
+    .svc-panel .detail { margin: 0; color: var(--muted); max-width: 62ch; }
+    .svc-panel .panel-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 26px; }
+
+    /* =========================================================
+       Contact band
+       ========================================================= */
+    .cta-band { background: #0f1513; color: #eef3f1; padding: 64px 0; border-top: 1px solid var(--line); }
+    html[data-theme="dark"] .cta-band { background: #121b18; }
+    @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .cta-band { background: #121b18; } }
+    .cta-band .shell { display: grid; grid-template-columns: minmax(0, 1.3fr) auto; gap: 32px; align-items: center; }
+    .cta-band h2 { margin: 0 0 8px; font-size: clamp(26px, 3vw, 36px); line-height: 1.15; letter-spacing: -.02em; }
+    .cta-band p { margin: 0; opacity: .8; max-width: 56ch; }
+    .cta-band .dallas-time { margin-top: 10px; font-size: 14px; }
+    .cta-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .cta-band .btn-primary { background: #ffffff; color: #0f1513; }
+    .cta-band .btn-primary:hover { background: #e7ecea; }
+    .cta-band .btn-outline { color: #eef3f1; border-color: rgba(238, 243, 241, .35); }
+    .cta-band .btn-outline:hover { border-color: #eef3f1; }
+    .dallas-time { display: none; }
+    html[data-region]:not([data-region="us"]) .dallas-time { display: block; }
+
+    /* =========================================================
+       Footer
+       ========================================================= */
+    .site-footer { border-top: 1px solid var(--line); padding: 56px 0 28px; font-size: 14px; }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr repeat(4, minmax(0, 1fr)); gap: 32px; }
+    .footer-brand p { margin: 12px 0 0; color: var(--muted); }
+    .footer-brand a { text-decoration: none; }
+    .footer-brand a:hover { text-decoration: underline; }
+    .footer-col h4 { margin: 0 0 12px; font: 600 12px "IBM Plex Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .footer-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .footer-col a { text-decoration: none; color: var(--ink-2); }
+    .footer-col a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+    .footer-bottom .right { display: flex; align-items: center; gap: 18px; }
+    .footer-bottom a { text-decoration: none; }
+
+    /* =========================================================
+       Dialogs: contact + region/language
+       ========================================================= */
+    .modal {
+      position: fixed; inset: 0; z-index: 100; display: none; align-items: flex-start; justify-content: center;
+      padding: 6vh 16px 32px; background: rgba(8, 12, 10, .55); overflow-y: auto;
+    }
+    .modal.is-open { display: flex; animation: fade .15s ease; }
+    html:not(.js-tabs) .modal:target { display: flex; }
+    .modal-card {
+      position: relative; width: min(640px, 100%); background: var(--bg); color: var(--ink);
+      border-radius: 14px; border-top: 4px solid var(--accent, var(--ink)); box-shadow: var(--shadow-lg); padding: 30px 32px 32px;
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+    .modal-head h2 { margin: 0; font-size: 28px; line-height: 1.15; letter-spacing: -.02em; }
+    .modal-close {
+      display: inline-grid; place-items: center; width: 38px; height: 38px; flex: none; border-radius: 50%;
+      border: 1px solid var(--line); background: none; color: var(--ink); text-decoration: none; cursor: pointer;
+    }
+    .modal-close:hover { background: var(--bg-alt); }
+    .modal-intro { margin: 10px 0 0; color: var(--muted); }
+    .modal-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin-top: 14px; padding: 10px 12px; background: var(--bg-alt); border-radius: 8px; font-size: 13.5px; color: var(--muted); }
+    .modal-meta b { color: var(--ink); font-weight: 600; }
+    .modal-meta button { background: none; border: 0; padding: 0; color: var(--accent, var(--ink)); font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+    .contact-form { margin-top: 20px; display: grid; gap: 16px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-field label { display: block; margin-bottom: 6px; font-size: 13.5px; font-weight: 600; }
+    .form-field label .optional { color: var(--muted); font-weight: 400; }
+    .form-field input, .form-field select, .form-field textarea {
+      width: 100%; min-height: 46px; padding: 10px 12px; border-radius: 8px;
+      border: 1px solid var(--line-strong); background: var(--bg); color: var(--ink); font: inherit; font-size: 15.5px;
+    }
+    .form-field textarea { min-height: 130px; resize: vertical; }
+    .form-field input:focus, .form-field select:focus, .form-field textarea:focus { outline: none; border-color: var(--accent, var(--ink)); box-shadow: 0 0 0 3px var(--accent-soft, var(--line)); }
+    .form-field .is-invalid { border-color: var(--danger); }
+    .field-error { margin: 5px 0 0; min-height: 0; font-size: 12.5px; color: var(--danger); }
+    .field-error:empty { display: none; }
+    .honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .form-foot { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .form-note { margin: 0; font-size: 13.5px; color: var(--muted); }
+    .form-note.is-error { color: var(--danger); }
+    .contact-success { display: none; margin-top: 24px; padding: 22px; border-radius: 10px; background: var(--accent-soft, var(--bg-alt)); }
+    .contact-success h3 { margin: 0 0 6px; }
+    .contact-success p { margin: 0; color: var(--ink-2); }
+    .contact-form.is-complete { display: none; }
+    .contact-form.is-complete + .contact-success { display: block; }
+
+    .locale-card { width: min(600px, 100%); border-top-color: var(--ink); }
+    .locale-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 22px; }
+    .opt-list { display: grid; gap: 2px; }
+    .opt {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%;
+      padding: 10px 12px; border-radius: 8px; border: 0; background: none; text-align: left; font-size: 15px; cursor: pointer;
+    }
+    .opt:hover { background: var(--bg-alt); }
+    .opt .check { width: 16px; height: 16px; visibility: hidden; color: var(--cloud); }
+    .opt[aria-checked="true"] { background: var(--bg-alt); font-weight: 650; }
+    .opt[aria-checked="true"] .check { visibility: visible; }
+    .opt small { color: var(--muted); font-weight: 400; margin-left: 6px; }
+    .locale-foot { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); }
+    .locale-foot p { margin: 0; max-width: 40ch; }
+    .locale-status { color: var(--danger); }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; z-index: 120; transform: translateX(-50%);
+      max-width: calc(100% - 32px); padding: 12px 16px; border-radius: 10px; background: var(--ink); color: var(--bg);
+      font-size: 14px; box-shadow: var(--shadow-lg); display: none;
+    }
+    .toast.is-on { display: block; animation: fade .2s ease; }
+
+    /* Keep Google Translate's own UI out of the way; our picker drives it. */
+    #google_translate_element { position: absolute; left: -9999px; top: 0; }
+    .goog-te-banner-frame, iframe.skiptranslate, .VIpgJd-ZVi9od-ORHb-OEVmcd, .VIpgJd-ZVi9od-aZ2wEe-wOHMyf, #goog-gt-tt, .goog-te-balloon-frame { display: none !important; }
+    body { top: 0 !important; position: static !important; }
+    .goog-text-highlight { background: none !important; box-shadow: none !important; }
+
+    /* =========================================================
+       No-JS fallback: everything visible as one readable page
+       ========================================================= */
+    html:not(.js-tabs) .svc-item { display: none; }
+    html:not(.js-tabs) .explorer { grid-template-columns: 1fr; grid-template-rows: none; background: var(--bg); }
+    html:not(.js-tabs) .svc-panel { display: block; grid-column: 1; grid-row: auto; border-bottom: 1px solid var(--line); }
+    html:not(.js-tabs) .nav-trigger .icon, html:not(.js-tabs) .locale-btn, html:not(.js-tabs) .theme-toggle { display: none; }
+
+    /* =========================================================
+       Responsive
+       ========================================================= */
+    @media (max-width: 1080px) {
+      .main-nav, .header-actions .btn, .brand-tag { display: none; }
+      .menu-btn { display: inline-grid; }
+      .mega-inner { grid-template-columns: 1fr; gap: 24px; }
+      .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .footer-brand { grid-column: 1 / -1; }
+    }
+    @media (max-width: 900px) {
+      .track-intro { grid-template-columns: 1fr; gap: 20px; align-items: start; }
+      .disc-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .explorer { grid-template-columns: 1fr; grid-template-rows: none; background: var(--bg); }
+      .svc-item { padding: 16px 16px 16px 15px; }
+      .svc-item[aria-selected="true"] { background: var(--bg-alt); }
+      .svc-item[aria-selected="true"] .icon { transform: rotate(90deg); }
+      .svc-item[aria-selected="true"] { border-bottom-color: transparent; }
+      .svc-panel { grid-column: 1; grid-row: auto; padding: 2px 18px 24px 52px; background: var(--bg-alt); border-bottom: 1px solid var(--line); border-left: 3px solid var(--accent); }
+      .svc-panel .eyebrow { display: none; }
+      .svc-panel h4 { font-size: 19px; }
+      .svc-panel .summary { font-size: 16px; }
+      .cta-band .shell { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) {
+      .shell { width: calc(100% - 32px); }
+      .util-left { display: none; }
+      .utility .shell { justify-content: space-between; }
+      .util-right { width: 100%; justify-content: space-between; }
+      .util-right .hide-sm, .util-right .divider { display: none; }
+      .hero-inner { padding: 52px 0 56px; }
+      .hero-kicker { display: block; line-height: 1.7; }
+      .hero-kicker .dots { margin-right: 8px; vertical-align: 1px; }
+      .hero-actions .btn { flex: 1 1 auto; }
+      .services { padding: 52px 0 64px; }
+      .disc-tab { padding: 13px 14px; }
+      .disc-tab span.desc { font-size: 12.5px; }
+      .svc-panel { padding-left: 18px; }
+      .form-row { grid-template-columns: 1fr; }
+      .modal { padding: 0; align-items: stretch; }
+      .modal-card { border-radius: 0; min-height: 100%; padding: 24px 20px 32px; }
+      .locale-grid { grid-template-columns: 1fr; gap: 18px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="sr-only" href="#services">Skip to services</a>
+
+  <!-- Utility bar -->
+  <div class="utility">
+    <div class="shell">
+      <div class="util-left"><span>Based in Dallas, Texas</span></div>
+      <div class="util-right">
+        <button type="button" class="locale-btn" data-open-locale aria-haspopup="dialog">
+          {{ICON_GLOBE}}<span data-locale-label>United States · English</span>
+        </button>
+        <span class="divider" aria-hidden="true"></span>
+        <a class="hide-sm notranslate" href="mailto:info@logiztek.com" translate="no">info@logiztek.com</a>
+        <a class="notranslate" href="tel:+14697269610" translate="no" data-phone>(469) 726-9610</a>
+        <span class="social-mini hide-sm">
+          <a href="https://whatsapp.com/channel/0029Vb7V7QNIHphKqlEUrF14" target="_blank" rel="noopener noreferrer" aria-label="Logiztek on WhatsApp">{{ICON_WHATSAPP}}</a>
+          <a href="https://www.facebook.com/61595042666235" target="_blank" rel="noopener noreferrer" aria-label="Logiztek on Facebook">{{ICON_FACEBOOK}}</a>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main header -->
+  <header class="site-header" data-header>
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="Logiztek home">
+        {{BRAND_MARK}}
+        <span class="brand-name notranslate" translate="no">Logiztek</span>
+        <span class="brand-tag">Built to scale.</span>
+      </a>
+      <nav class="main-nav" aria-label="Services">
+{{NAV_TRIGGERS}}
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5a8 8 0 1 1-9.5-10.9 6.5 6.5 0 0 0 9.5 10.9Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v3M12 18.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2.5 12h3M18.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+        </button>
+        <a class="btn btn-primary btn-sm" href="#contact" data-contact>Contact us</a>
+        <button type="button" class="icon-btn menu-btn" data-menu-open aria-label="Open menu" aria-expanded="false" aria-controls="drawer">{{ICON_MENU}}</button>
+      </div>
+    </div>
+{{MEGA_PANELS}}
+  </header>
+  <div class="scrim" data-scrim></div>
+
+  <!-- Mobile drawer -->
+  <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="drawer-head">
+      <a class="brand" href="#top" data-drawer-close>{{BRAND_MARK}}<span class="brand-name notranslate" translate="no">Logiztek</span></a>
+      <button type="button" class="icon-btn" data-drawer-close aria-label="Close menu">{{ICON_CLOSE}}</button>
+    </div>
+    <div class="drawer-body">
+{{DRAWER_GROUPS}}
+      <div class="drawer-actions">
+        <a class="btn btn-primary" href="#contact" data-contact>Contact us</a>
+        <button type="button" class="btn btn-outline" data-open-locale>{{ICON_GLOBE}}<span data-locale-label>United States · English</span></button>
+        <a class="btn btn-outline notranslate" href="tel:+14697269610" translate="no">{{ICON_PHONE}}<span data-phone>(469) 726-9610</span></a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="video-bg" aria-hidden="true">
+        <video autoplay loop muted playsinline preload="metadata">
+          <source src="https://assets.mixkit.co/videos/7876/7876-720.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="shell">
+        <div class="hero-inner">
+          <div class="hero-kicker eyebrow">
+            <span class="dots" aria-hidden="true"><i style="background:var(--cloud)"></i><i style="background:var(--books)"></i><i style="background:var(--equip)"></i><i style="background:var(--growth)"></i></span>
+            Cloud &amp; IT · Bookkeeping · Equipment · Growth
+          </div>
+          <h1 id="hero-title">Build smart. Run steady.</h1>
+          <p class="lede">Reliable IT infrastructure, clean books, and practical support for growing businesses — including connections to business loans. Scoped for a single project or a long-term contract.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#services">Explore services {{ICON_ARROW}}</a>
+            <a class="btn btn-outline" href="#contact" data-contact>Contact us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services" id="services" aria-labelledby="services-title">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">What we do</p>
+            <h2 id="services-title">How we can help</h2>
+          </div>
+          <p>Pick an area, then a service to see what's included. Every engagement can be scoped as a one-off project or an ongoing contract.</p>
+        </div>
+
+        <div class="disc-tabs" role="tablist" aria-label="Service areas">
+{{DISC_TABS}}
+        </div>
+
+{{TRACKS}}
+      </div>
+    </section>
+
+    <!-- Contact band -->
+    <section class="cta-band" aria-labelledby="cta-title">
+      <div class="shell">
+        <div>
+          <h2 id="cta-title">Let's talk about what you need.</h2>
+          <p>Tell us a little about your business and where you're stuck. We'll reply by email or phone.</p>
+          <p class="dallas-time">Our team is in Dallas, Texas (US Central Time) — it's <b data-dallas-time>—</b> there now.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="#contact" data-contact>Contact us {{ICON_ARROW}}</a>
+          <a class="btn btn-outline notranslate" href="tel:+14697269610" translate="no">{{ICON_PHONE}}<span data-phone>(469) 726-9610</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#top">{{BRAND_MARK}}<span class="brand-name notranslate" translate="no">Logiztek</span></a>
+          <p>Based in Dallas, Texas.<br>
+            <a class="notranslate" translate="no" href="mailto:info@logiztek.com">info@logiztek.com</a><br>
+            <a class="notranslate" translate="no" href="tel:+14697269610" data-phone>(469) 726-9610</a></p>
+          <p class="social-mini" style="gap:14px">
+            <a href="https://whatsapp.com/channel/0029Vb7V7QNIHphKqlEUrF14" target="_blank" rel="noopener noreferrer" aria-label="Logiztek on WhatsApp">{{ICON_WHATSAPP}}</a>
+            <a href="https://www.facebook.com/61595042666235" target="_blank" rel="noopener noreferrer" aria-label="Logiztek on Facebook">{{ICON_FACEBOOK}}</a>
+          </p>
+        </div>
+{{FOOTER_COLS}}
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 <span class="notranslate" translate="no">Logiztek</span> · Dallas, Texas</span>
+        <span class="right">
+          <button type="button" class="locale-btn" data-open-locale>{{ICON_GLOBE}}<span data-locale-label>United States · English</span></button>
+          <a href="#top">Back to top ↑</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Contact dialog (one form; topic picks the service line) -->
+  <section class="modal" id="contact" role="dialog" aria-modal="true" aria-labelledby="contact-title" data-track="">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow">Contact <span class="notranslate" translate="no">Logiztek</span></p>
+          <h2 id="contact-title">How can we help?</h2>
+        </div>
+        <a class="modal-close" href="#services" data-contact-close aria-label="Close">{{ICON_CLOSE}}</a>
+      </div>
+      <p class="modal-intro">Tell us what you need and we'll reply by email or phone. Prefer to talk? Call <a class="notranslate" translate="no" href="tel:+14697269610" data-phone>(469) 726-9610</a>.</p>
+      <div class="modal-meta">
+        <span>Region: <b data-region-name>United States</b> <button type="button" data-open-locale>Change</button></span>
+        <span class="dallas-time">Dallas time: <b data-dallas-time>—</b></span>
+      </div>
+
+      <form class="contact-form" data-contact-form novalidate>
+        <input type="hidden" name="service" value="" />
+        <div class="form-field">
+          <label for="c-topic">What do you need help with?</label>
+          <select id="c-topic" name="topic" required>
+            <option value="" selected disabled>Select a topic</option>
+            <option value="Cloud &amp; IT" data-track="cloud">Cloud &amp; IT infrastructure</option>
+            <option value="Bookkeeping" data-track="bookkeeping">Bookkeeping</option>
+            <option value="IT equipment (early access)" data-track="equipment">IT equipment — early access</option>
+            <option value="Growth, training &amp; financing" data-track="growth">Growth, training &amp; business loans</option>
+            <option value="Not sure yet">Not sure yet</option>
+          </select>
+          <p class="field-error" data-field-error="topic" aria-live="polite"></p>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="c-name">Name</label>
+            <input id="c-name" name="name" type="text" autocomplete="name" required />
+            <p class="field-error" data-field-error="name" aria-live="polite"></p>
+          </div>
+          <div class="form-field">
+            <label for="c-phone">Phone <span class="optional">(optional)</span></label>
+            <input id="c-phone" name="phone" type="tel" autocomplete="tel" />
+            <p class="field-error" data-field-error="phone" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="c-email">Email</label>
+          <input id="c-email" name="email" type="email" autocomplete="email" required />
+          <p class="field-error" data-field-error="email" aria-live="polite"></p>
+        </div>
+        <div class="form-field">
+          <label for="c-message">Message</label>
+          <textarea id="c-message" name="message" required placeholder="A few lines about your business and what you'd like help with."></textarea>
+          <p class="field-error" data-field-error="message" aria-live="polite"></p>
+        </div>
+        <div class="honeypot" aria-hidden="true">
+          <label for="c-website">Website</label>
+          <input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+        <div class="form-foot">
+          <button class="btn btn-accent form-submit" type="submit">Send message {{ICON_ARROW}}</button>
+          <p class="form-note" data-form-note aria-live="polite"></p>
+        </div>
+      </form>
+      <div class="contact-success" role="status">
+        <h3>Message sent.</h3>
+        <p>Thank you — someone from <span class="notranslate" translate="no">Logiztek</span> will reach out to you shortly.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Region & language dialog -->
+  <section class="modal" id="locale" role="dialog" aria-modal="true" aria-labelledby="locale-title">
+    <div class="modal-card locale-card">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow">Region &amp; language</p>
+          <h2 id="locale-title">Where are you visiting from?</h2>
+        </div>
+        <button type="button" class="modal-close" data-locale-close aria-label="Close">{{ICON_CLOSE}}</button>
+      </div>
+      <div class="locale-grid">
+        <div>
+          <p class="eyebrow">Region</p>
+          <div class="opt-list" role="radiogroup" aria-label="Region" data-region-list></div>
+        </div>
+        <div>
+          <p class="eyebrow">Language</p>
+          <div class="opt-list" role="radiogroup" aria-label="Language" data-lang-list></div>
+        </div>
+      </div>
+      <div class="locale-foot">
+        <p>Languages other than English are translated automatically by Google Translate and may not be perfect. <span class="locale-status" data-lang-status></span></p>
+        <button type="button" class="btn btn-primary btn-sm" data-locale-close>Done</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
+  <div id="google_translate_element" aria-hidden="true"></div>
+
+  <script>
+{{SCRIPT}}
+  </script>
+</body>
+</html>
