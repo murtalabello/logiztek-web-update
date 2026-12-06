@@ -3,6 +3,20 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
+  <script>
+    // Runs synchronously before paint: enables the tabbed layout only when JS
+    // actually works (CSS fallback keeps the full scrolling page otherwise),
+    // and applies any saved manual light/dark choice before first render.
+    (function () {
+      document.documentElement.classList.add('js-tabs');
+      try {
+        var saved = localStorage.getItem('logiztek-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    }());
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="light dark" />
   <meta name="description" content="Logiztek provides cloud engineering, DevSecOps, IT infrastructure support, monthly bookkeeping, payroll support, Medicaid cost reporting, enterprise IT equipment sourcing, and small-business growth support — scoped for projects of any size." />
@@ -639,6 +653,151 @@
     @media (max-width: 600px) {
       nav { row-gap: 12px; }
     }
+
+    /* ==========================================================
+       Interactivity pass (Dec 2026): tabbed sections, theme
+       toggle, routing quiz, scroll progress, card interactions.
+       ========================================================== */
+
+    /* Scroll progress bar */
+    .scroll-progress {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      background: linear-gradient(90deg, var(--cloud), var(--equip), var(--growth), var(--books));
+      z-index: 40; transition: width .1s linear;
+    }
+    @media (prefers-reduced-motion: reduce) { .scroll-progress { transition: none; } }
+
+    /* Theme toggle button */
+    .theme-toggle {
+      width: 38px; height: 38px; flex-shrink: 0;
+      display: grid; place-items: center;
+      border: 1px solid var(--line-strong); border-radius: 50%;
+      background: var(--surface); color: var(--muted);
+      cursor: pointer; transition: all .2s ease; margin-left: 14px;
+    }
+    .theme-toggle:hover { border-color: var(--ink); color: var(--ink); }
+    .theme-toggle svg { width: 18px; height: 18px; }
+    .theme-toggle .icon-moon { display: none; }
+    html[data-theme="dark"] .theme-toggle .icon-sun { display: none; }
+    html[data-theme="dark"] .theme-toggle .icon-moon { display: block; }
+    @media (prefers-color-scheme: dark) {
+      html:not([data-theme="light"]) .theme-toggle .icon-sun { display: none; }
+      html:not([data-theme="light"]) .theme-toggle .icon-moon { display: block; }
+    }
+    @media (max-width: 600px) {
+      .theme-toggle { margin: 10px auto 0; }
+    }
+
+    /* Forced manual theme overrides (take priority over prefers-color-scheme) */
+    html[data-theme="light"] {
+      --paper: #f5f7f5; --surface: #ffffff; --ink: #101713; --muted: #52605a; --line: #cfd7d2; --line-strong: #aebcb6;
+      --cloud: #007f73; --cloud-strong: #005c54; --cloud-soft: #d8f3ed; --cloud-ink: #063b36;
+      --books: #bb4b18; --books-strong: #87310d; --books-soft: #ffe5d2; --books-ink: #4d1c08;
+      --dark: #0a1713; --dark-surface: #10211b; --cream: #fff8ef;
+      --shadow: 0 18px 52px rgba(14, 35, 27, .11); --shadow-hover: 0 24px 64px rgba(14, 35, 27, .18);
+      --equip: #2f6fb0; --equip-strong: #1f4f87; --equip-soft: #d9e8f7; --equip-ink: #0d2d4a;
+      --growth: #7c5cbf; --growth-strong: #5b3f93; --growth-soft: #ece4fb; --growth-ink: #2c1b4d;
+    }
+    html[data-theme="dark"] {
+      --paper: #07110e; --surface: #0d1b17; --ink: #f2f7f4; --muted: #aebdb6; --line: #2b3e37; --line-strong: #43574f;
+      --cloud: #76e0cb; --cloud-strong: #a8efdf; --cloud-soft: #123f37; --cloud-ink: #e6fff9;
+      --books: #ff9a63; --books-strong: #ffc09b; --books-soft: #4b2616; --books-ink: #fff2e9;
+      --dark: #06100d; --dark-surface: #0a1713; --cream: #180f0a;
+      --shadow: 0 18px 52px rgba(0, 0, 0, .35); --shadow-hover: 0 24px 64px rgba(0, 0, 0, .5);
+      --equip: #7db8ea; --equip-strong: #aed3f5; --equip-soft: #153a57; --equip-ink: #e8f3fd;
+      --growth: #c7aef0; --growth-strong: #e0cefb; --growth-soft: #3a2a5c; --growth-ink: #f3ecfd;
+    }
+    html[data-theme="light"] .video-bg video { opacity: .22; }
+    html[data-theme="light"] .hero .video-bg video { opacity: .14; }
+    html[data-theme="dark"] .video-bg video { opacity: .15; }
+    html[data-theme="dark"] .hero .video-bg video { opacity: .09; }
+
+    /* Routing quiz strip */
+    .quiz-strip { padding: 36px 0 0; }
+    .quiz-card {
+      display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap;
+      padding: 28px clamp(24px, 4vw, 40px);
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    }
+    .quiz-card-text { max-width: 420px; }
+    .quiz-card-text .eyebrow { margin-bottom: 8px; }
+    .quiz-card-text p { margin: 0; color: var(--muted); font-size: 15px; }
+    .quiz-options { display: flex; flex-wrap: wrap; gap: 10px; }
+    .quiz-pill {
+      padding: 12px 18px; border-radius: 999px; border: 1px solid var(--line-strong);
+      background: var(--paper); color: var(--ink); text-decoration: none; font-size: 13px; font-weight: 700;
+      transition: all .2s ease;
+    }
+    .quiz-pill:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .quiz-pill[data-quiz="cloud"]:hover { border-color: var(--cloud); color: var(--cloud); }
+    .quiz-pill[data-quiz="bookkeeping"]:hover { border-color: var(--books); color: var(--books); }
+    .quiz-pill[data-quiz="equipment"]:hover { border-color: var(--equip); color: var(--equip); }
+    .quiz-pill[data-quiz="growth"]:hover { border-color: var(--growth); color: var(--growth); }
+    @media (max-width: 700px) {
+      .quiz-card { flex-direction: column; align-items: flex-start; }
+    }
+
+    /* Tab bar */
+    .tab-bar {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      padding: 32px 0 0;
+    }
+    .tab-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 22px; border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface); color: var(--muted);
+      font: 700 13px/1 "IBM Plex Mono", monospace; letter-spacing: .04em; text-transform: uppercase;
+      text-decoration: none; transition: all .2s ease;
+    }
+    .tab-pill:hover { color: var(--ink); border-color: var(--ink); transform: translateY(-1px); }
+    .tab-pill[data-tab="cloud"][aria-selected="true"] { background: var(--cloud); border-color: var(--cloud); color: #fff; }
+    .tab-pill[data-tab="bookkeeping"][aria-selected="true"] { background: var(--books); border-color: var(--books); color: #fff; }
+    .tab-pill[data-tab="equipment"][aria-selected="true"] { background: var(--equip); border-color: var(--equip); color: #fff; }
+    .tab-pill[data-tab="growth"][aria-selected="true"] { background: var(--growth); border-color: var(--growth); color: #fff; }
+
+    /* Tabbed sections: progressive enhancement — only hidden once .js-tabs is present */
+    .js-tabs .track { display: none; }
+    .js-tabs .track.active { display: block; animation: tabFade .4s ease; }
+    @keyframes tabFade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .js-tabs .track.active { animation: none; }
+    }
+
+    /* Service card: cursor spotlight + expand toggle */
+    .service-card { position: relative; }
+    .service-card::after {
+      content: ""; position: absolute; inset: 0; z-index: 0; opacity: 0;
+      background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.22), transparent 70%);
+      transition: opacity .3s ease; pointer-events: none;
+    }
+    .service-card:hover::after { opacity: 1; }
+    .service-card .num, .service-card h3, .service-card p, .service-card .card-expand, .service-card .card-more {
+      position: relative; z-index: 1;
+    }
+    .card-expand {
+      align-self: flex-start; margin-top: 16px;
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1px solid rgba(255,255,255,.4); border-radius: 999px;
+      background: rgba(255,255,255,.08); color: #fff;
+      font: 700 11px/1 "IBM Plex Mono", monospace; letter-spacing: .05em; text-transform: uppercase;
+      padding: 9px 16px; cursor: pointer; transition: background .2s ease;
+    }
+    .card-expand:hover { background: rgba(255,255,255,.2); }
+    .card-expand .plus { transition: transform .2s ease; }
+    .card-expand[aria-expanded="true"] .plus { transform: rotate(45deg); }
+    .card-more {
+      max-height: 0; overflow: hidden; opacity: 0;
+      transition: max-height .3s ease, opacity .3s ease, margin-top .3s ease;
+      margin-top: 0; font-size: 14px !important;
+    }
+    .card-more a { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+    .card-expand[aria-expanded="true"] + .card-more {
+      max-height: 120px; opacity: 1; margin-top: 14px !important;
+    }
   </style>
 </head>
 <body id="top">
@@ -660,7 +819,13 @@
       </span>
       <a href="tel:+14697269610">(469) 726-9610</a>
     </nav>
+    <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v3M12 18.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2.5 12h3M18.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5a8 8 0 1 1-9.5-10.9 6.5 6.5 0 0 0 9.5 10.9Z"/></svg>
+    </button>
   </header>
+
+  <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
 
   <main>
     <!-- Unified Hero Section -->
@@ -698,6 +863,22 @@
       </div>
     </section>
 
+    <!-- Quick routing strip -->
+    <section class="shell quiz-strip reveal" aria-label="Quick routing">
+      <div class="quiz-card">
+        <div class="quiz-card-text">
+          <div class="eyebrow">Not sure where to start?</div>
+          <p>Pick what's closest to what you need — we'll take you straight to the right form.</p>
+        </div>
+        <div class="quiz-options">
+          <a href="#contact-cloud" class="quiz-pill" data-quiz="cloud">IT / Cloud help</a>
+          <a href="#contact-bookkeeping" class="quiz-pill" data-quiz="bookkeeping">Get my books done</a>
+          <a href="#contact-equipment" class="quiz-pill" data-quiz="equipment">Source equipment</a>
+          <a href="#contact-growth" class="quiz-pill" data-quiz="growth">Grow my business</a>
+        </div>
+      </div>
+    </section>
+
     <!-- Manifesto Strip -->
     <section class="manifesto" aria-label="Approach">
       <div class="shell">
@@ -706,6 +887,14 @@
         <strong>BUILD SMART. RUN STEADY.</strong>
       </div>
     </section>
+
+    <!-- Section tabs -->
+    <nav class="shell tab-bar" role="tablist" aria-label="Service sections">
+      <a href="#cloud" class="tab-pill" data-tab="cloud" role="tab" aria-selected="true">Cloud &amp; IT</a>
+      <a href="#bookkeeping" class="tab-pill" data-tab="bookkeeping" role="tab" aria-selected="false">Bookkeeping</a>
+      <a href="#equipment" class="tab-pill" data-tab="equipment" role="tab" aria-selected="false">Equipment</a>
+      <a href="#growth" class="tab-pill" data-tab="growth" role="tab" aria-selected="false">Growth</a>
+    </nav>
 
     <!-- Cloud Track -->
     <section class="track cloud-track" id="cloud">
@@ -743,31 +932,43 @@
             <span class="num">01</span>
             <h3>Cloud Architecture</h3>
             <p>Cloud-agnostic landing zones and migrations across any cloud, built for real compliance and scale across your entire IT infrastructure.</p>
+          <button class="card-expand" type="button" aria-expanded="false"><span class="plus">+</span> More detail</button>
+            <p class="card-more">Have a specific need here? <a href="#contact-cloud">Reach out directly</a> and we will scope it with you.</p>
           </article>
           <article class="service-card">
             <span class="num">02</span>
             <h3>DevSecOps &amp; CI/CD</h3>
             <p>Automated pipelines with testing, security scanning, release controls, and rollback built into the delivery flow.</p>
+          <button class="card-expand" type="button" aria-expanded="false"><span class="plus">+</span> More detail</button>
+            <p class="card-more">Have a specific need here? <a href="#contact-cloud">Reach out directly</a> and we will scope it with you.</p>
           </article>
           <article class="service-card">
             <span class="num">03</span>
             <h3>Platform Engineering</h3>
             <p>Kubernetes and infrastructure-as-code foundations that keep environments consistent and reliable.</p>
+          <button class="card-expand" type="button" aria-expanded="false"><span class="plus">+</span> More detail</button>
+            <p class="card-more">Have a specific need here? <a href="#contact-cloud">Reach out directly</a> and we will scope it with you.</p>
           </article>
           <article class="service-card">
             <span class="num">04</span>
             <h3>Security &amp; Compliance</h3>
             <p>Vulnerability management, secrets hygiene, identity controls, and audit-ready practices for regulated teams.</p>
+          <button class="card-expand" type="button" aria-expanded="false"><span class="plus">+</span> More detail</button>
+            <p class="card-more">Have a specific need here? <a href="#contact-cloud">Reach out directly</a> and we will scope it with you.</p>
           </article>
           <article class="service-card">
             <span class="num">05</span>
             <h3>AI &amp; Automation</h3>
             <p>AI and machine-learning services from any cloud — wired into real pipelines to solve repetitive work effectively.</p>
+          <button class="card-expand" type="button" aria-expanded="false"><span class="plus">+</span> More detail</button>
+            <p class="card-more">Have a specific need here? <a href="#contact-cloud">Reach out directly</a> and we will scope it with you.</p>
           </article>
           <article class="service-card">
             <span class="num">06</span>
             <h3>Managed IT &amp; Support</h3>
             <p>Helpdesk, Microsoft 365, Google Workspace, SAP security, and ServiceNow support — scaled to the way your team actually works.</p>
+          <button class="card-expand" type="button" aria-expanded="false"><span class="plus">+</span> More detail</button>
+            <p class="card-more">Have a specific need here? <a href="#contact-cloud">Reach out directly</a> and we will scope it with you.</p>
           </article>
           <article class="service-card feature">
             <div class="content">
@@ -835,31 +1036,43 @@
             <span class="num">01</span>
             <h3>Monthly Bookkeeping</h3>
             <p>Ongoing transaction categorization and general-ledger care, organized on a predictable monthly rhythm.</p>
+          <button class="card-expand" type="button" aria-expanded="false"><span class="plus">+</span> More detail</button>
+            <p class="card-more">Have a specific need here? <a href="#contact-bookkeeping">Reach out directly</a> and we will scope it with you.</p>
           </article>
           <article class="service-card">
             <span class="num">02</span>
             <h3>Bank Reconciliation</h3>
             <p>Accounts matched carefully so your books reflect what actually moved through the business without errors.</p>
+          <button class="card-expand" type="button" aria-expanded="false"><span class="plus">+</span> More detail</button>
+            <p class="card-more">Have a specific need here? <a href="#contact-bookkeeping">Reach out directly</a> and we will scope it with you.</p>
           </article>
           <article class="service-card">
             <span class="num">03</span>
             <h3>Financial Reporting</h3>
             <p>Profit &amp; Loss and Balance Sheet reporting that gives you a clean monthly view of performance and position.</p>
+          <button class="card-expand" type="button" aria-expanded="false"><span class="plus">+</span> More detail</button>
+            <p class="card-more">Have a specific need here? <a href="#contact-bookkeeping">Reach out directly</a> and we will scope it with you.</p>
           </article>
           <article class="service-card">
             <span class="num">04</span>
             <h3>Payroll Support</h3>
             <p>Organized payroll and contractor tracking for the records that support prompt W-2 and 1099 reporting.</p>
+          <button class="card-expand" type="button" aria-expanded="false"><span class="plus">+</span> More detail</button>
+            <p class="card-more">Have a specific need here? <a href="#contact-bookkeeping">Reach out directly</a> and we will scope it with you.</p>
           </article>
           <article class="service-card">
             <span class="num">05</span>
             <h3>Cleanup &amp; Catch-up</h3>
             <p>Behind on the books? Past transactions are reviewed and brought forward through a separately scoped cleanup plan.</p>
+          <button class="card-expand" type="button" aria-expanded="false"><span class="plus">+</span> More detail</button>
+            <p class="card-more">Have a specific need here? <a href="#contact-bookkeeping">Reach out directly</a> and we will scope it with you.</p>
           </article>
           <article class="service-card">
             <span class="num">06</span>
             <h3>QuickBooks Setup</h3>
             <p>QuickBooks Online setup and chart-of-accounts structure that fits the way your business earns and spends.</p>
+          <button class="card-expand" type="button" aria-expanded="false"><span class="plus">+</span> More detail</button>
+            <p class="card-more">Have a specific need here? <a href="#contact-bookkeeping">Reach out directly</a> and we will scope it with you.</p>
           </article>
           <article class="service-card feature">
             <div class="content">
@@ -920,21 +1133,29 @@
             <span class="num">01</span>
             <h3>Compute &amp; Server Hardware</h3>
             <p>Enterprise servers and compute nodes sourced for the workloads you're actually running — new, refurbished, or somewhere in between.</p>
+          <button class="card-expand" type="button" aria-expanded="false"><span class="plus">+</span> More detail</button>
+            <p class="card-more">Have a specific need here? <a href="#contact-equipment">Reach out directly</a> and we will scope it with you.</p>
           </article>
           <article class="service-card">
             <span class="num">02</span>
             <h3>Networking &amp; Security Appliances</h3>
             <p>Switches, firewalls, and the networking layer underneath it all, specified to match your architecture.</p>
+          <button class="card-expand" type="button" aria-expanded="false"><span class="plus">+</span> More detail</button>
+            <p class="card-more">Have a specific need here? <a href="#contact-equipment">Reach out directly</a> and we will scope it with you.</p>
           </article>
           <article class="service-card">
             <span class="num">03</span>
             <h3>Storage &amp; Backup Systems</h3>
             <p>Storage arrays and backup hardware scoped for how much data you actually need to keep safe.</p>
+          <button class="card-expand" type="button" aria-expanded="false"><span class="plus">+</span> More detail</button>
+            <p class="card-more">Have a specific need here? <a href="#contact-equipment">Reach out directly</a> and we will scope it with you.</p>
           </article>
           <article class="service-card">
             <span class="num">04</span>
             <h3>Decommission, Resale &amp; Trade-In</h3>
             <p>Retiring old hardware? We help assess, decommission, and recover value from equipment you no longer need.</p>
+          <button class="card-expand" type="button" aria-expanded="false"><span class="plus">+</span> More detail</button>
+            <p class="card-more">Have a specific need here? <a href="#contact-equipment">Reach out directly</a> and we will scope it with you.</p>
           </article>
           <article class="service-card feature">
             <div class="content">
@@ -998,21 +1219,29 @@
             <span class="num">01</span>
             <h3>Business Training &amp; Workshops</h3>
             <p>Practical sessions on running the business side of a business — operations, financial literacy, and the systems that keep a small business organized as it grows.</p>
+          <button class="card-expand" type="button" aria-expanded="false"><span class="plus">+</span> More detail</button>
+            <p class="card-more">Have a specific need here? <a href="#contact-growth">Reach out directly</a> and we will scope it with you.</p>
           </article>
           <article class="service-card">
             <span class="num">02</span>
             <h3>Financial Readiness Guidance</h3>
             <p>Help getting your financials, records, and documentation in shape for lenders, investors, or grant applications — readiness work, not a financial product.</p>
+          <button class="card-expand" type="button" aria-expanded="false"><span class="plus">+</span> More detail</button>
+            <p class="card-more">Have a specific need here? <a href="#contact-growth">Reach out directly</a> and we will scope it with you.</p>
           </article>
           <article class="service-card">
             <span class="num">03</span>
             <h3>Government &amp; Grant Contracting Support</h3>
             <p>Guidance on public-sector and grant-funded opportunities, from eligibility basics to getting your paperwork and bookkeeping audit-ready.</p>
+          <button class="card-expand" type="button" aria-expanded="false"><span class="plus">+</span> More detail</button>
+            <p class="card-more">Have a specific need here? <a href="#contact-growth">Reach out directly</a> and we will scope it with you.</p>
           </article>
           <article class="service-card">
             <span class="num">04</span>
             <h3>International Market Readiness</h3>
             <p>Support for businesses expanding beyond their home market — the financial and operational groundwork that cross-border growth requires.</p>
+          <button class="card-expand" type="button" aria-expanded="false"><span class="plus">+</span> More detail</button>
+            <p class="card-more">Have a specific need here? <a href="#contact-growth">Reach out directly</a> and we will scope it with you.</p>
           </article>
           <article class="service-card feature">
             <div class="content">
@@ -1407,6 +1636,118 @@
         }
       });
       prepareDialog();
+    }());
+  </script>
+
+  <script>
+    // Tabbed sections, manual theme toggle, scroll progress, and the
+    // per-card spotlight/expand interactions. All progressive enhancement:
+    // the .js-tabs class (added synchronously in <head>) is what makes the
+    // CSS actually hide inactive tracks, so without JS the page still works
+    // as a normal single-scroll page.
+    (function () {
+      var trackIds = ['cloud', 'bookkeeping', 'equipment', 'growth'];
+      var contactToTrack = {
+        'contact-cloud': 'cloud',
+        'contact-bookkeeping': 'bookkeeping',
+        'contact-equipment': 'equipment',
+        'contact-growth': 'growth'
+      };
+
+      function goToTab(id) {
+        if (trackIds.indexOf(id) === -1) return false;
+        trackIds.forEach(function (t) {
+          var el = document.getElementById(t);
+          if (el) el.classList.toggle('active', t === id);
+        });
+        document.querySelectorAll('.tab-pill').forEach(function (pill) {
+          var isCurrent = pill.getAttribute('data-tab') === id;
+          pill.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+        });
+        return true;
+      }
+
+      // Any in-page link that targets one of the four tracks switches tabs.
+      // No preventDefault: the browser still updates location.hash and runs
+      // its native (smooth, scroll-margin-aware) scroll and hashchange event,
+      // which the existing dialog logic also relies on.
+      document.addEventListener('click', function (event) {
+        var a = event.target.closest('a[href^="#"]');
+        if (!a) return;
+        var id = a.getAttribute('href').slice(1);
+        if (trackIds.indexOf(id) !== -1) {
+          goToTab(id);
+        } else if (contactToTrack[id]) {
+          // e.g. the routing-quiz pills link straight to a contact modal —
+          // make sure the matching tab is the one showing behind it.
+          goToTab(contactToTrack[id]);
+        }
+      });
+
+      // Initial tab on load: honor a direct #equipment or #contact-growth link.
+      var startHash = (window.location.hash || '').slice(1);
+      var initialTab = trackIds.indexOf(startHash) !== -1 ? startHash : (contactToTrack[startHash] || 'cloud');
+      goToTab(initialTab);
+
+      // Manual light/dark toggle
+      var toggle = document.querySelector('[data-theme-toggle]');
+      if (toggle) {
+        function effectiveIsDark() {
+          var forced = document.documentElement.getAttribute('data-theme');
+          if (forced) return forced === 'dark';
+          return window.matchMedia('(prefers-color-scheme: dark)').matches;
+        }
+        function syncToggleLabel() {
+          var isDark = effectiveIsDark();
+          toggle.setAttribute('aria-pressed', String(isDark));
+          toggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+        }
+        syncToggleLabel();
+        toggle.addEventListener('click', function () {
+          var next = effectiveIsDark() ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          try { localStorage.setItem('logiztek-theme', next); } catch (e) {}
+          syncToggleLabel();
+        });
+      }
+
+      // Scroll progress bar
+      var progress = document.querySelector('[data-scroll-progress]');
+      if (progress) {
+        var ticking = false;
+        function updateProgress() {
+          var doc = document.documentElement;
+          var scrollable = doc.scrollHeight - doc.clientHeight;
+          var pct = scrollable > 0 ? (doc.scrollTop / scrollable) * 100 : 0;
+          progress.style.width = pct + '%';
+          ticking = false;
+        }
+        updateProgress();
+        window.addEventListener('scroll', function () {
+          if (!ticking) {
+            window.requestAnimationFrame(updateProgress);
+            ticking = true;
+          }
+        }, { passive: true });
+        window.addEventListener('resize', updateProgress);
+      }
+
+      // Cursor-reactive spotlight on service cards
+      document.querySelectorAll('.service-card').forEach(function (card) {
+        card.addEventListener('mousemove', function (event) {
+          var rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', ((event.clientX - rect.left) / rect.width * 100) + '%');
+          card.style.setProperty('--my', ((event.clientY - rect.top) / rect.height * 100) + '%');
+        });
+      });
+
+      // Click-to-expand "more detail" on each card
+      document.querySelectorAll('.card-expand').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var expanded = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!expanded));
+        });
+      });
     }());
   </script>
 

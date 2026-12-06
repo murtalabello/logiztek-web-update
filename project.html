@@ -96,7 +96,14 @@
   <div class="wordmark">Logi<span>z</span>tek <span class="subtitle">Cloud &amp; DevSecOps</span></div>
 </header>
 
-<main class="form-main">
+<main class="form-main with-sidebar">
+<div class="form-col">
+
+  <div class="step-progress" aria-hidden="true">
+    <div class="seg current" data-step-seg="form"></div>
+    <div class="seg" data-step-seg="confirm"></div>
+  </div>
+  <p class="step-progress-label" id="stepLabel">Step 1 of 2 — Project details</p>
 
   <!-- FORM -->
   <section class="form-view active" id="form">
@@ -213,6 +220,20 @@
     <p class="hint" id="copyConfirm" style="display:none; color:var(--accent); margin-top:14px;">Copied — paste it into an email to info@logiztek.com.</p>
   </section>
 
+</div>
+<aside class="summary-col">
+  <div class="live-summary">
+    <h3>Your request, so far</h3>
+    <p class="ls-sub">Updates as you fill in the form.</p>
+    <div class="ls-row"><span class="ls-label">Organization</span><span class="ls-value is-empty" id="lsOrg">Not yet</span></div>
+    <div class="ls-row"><span class="ls-label">Contact</span><span class="ls-value is-empty" id="lsContact">Not yet</span></div>
+    <div class="ls-row"><span class="ls-label">What's needed</span><span class="ls-value is-empty" id="lsNeeds">Not yet</span></div>
+    <div class="ls-row"><span class="ls-label">Cloud setup</span><span class="ls-value is-empty" id="lsCloud">Not yet</span></div>
+    <div class="ls-row"><span class="ls-label">Team size</span><span class="ls-value is-empty" id="lsTeam">Not yet</span></div>
+    <div class="ls-row"><span class="ls-label">Timeline</span><span class="ls-value is-empty" id="lsTimeline">Not yet</span></div>
+  </div>
+</aside>
+
 </main>
 
 <footer class="site-footer">Logiztek · info@logiztek.com · (469) 726-9610</footer>
@@ -250,7 +271,31 @@
     document.querySelectorAll('.form-view').forEach(v => v.classList.remove('active'));
     document.getElementById(id).classList.add('active');
     window.scrollTo({top:0, behavior:'smooth'});
+    document.querySelectorAll('.step-progress .seg').forEach(seg => {
+      seg.classList.toggle('current', seg.dataset.stepSeg === id);
+      seg.classList.toggle('done', id === 'confirm' && seg.dataset.stepSeg === 'form');
+    });
+    const label = document.getElementById('stepLabel');
+    if (label) label.textContent = id === 'confirm' ? 'Step 2 of 2 — Confirmation' : 'Step 1 of 2 — Project details';
   }
+
+  function setLS(id, value, placeholder){
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (value) { el.textContent = value; el.classList.remove('is-empty'); }
+    else { el.textContent = placeholder || 'Not yet'; el.classList.add('is-empty'); }
+  }
+  function refreshSummary(){
+    setLS('lsOrg', document.getElementById('orgName').value.trim());
+    setLS('lsContact', document.getElementById('contactName').value.trim());
+    setLS('lsNeeds', state.needs.join(', '));
+    setLS('lsCloud', state.cloudProvider);
+    setLS('lsTeam', state.teamSize);
+    setLS('lsTimeline', state.timeline);
+  }
+  document.addEventListener('input', refreshSummary);
+  document.querySelectorAll('.pill').forEach(btn => btn.addEventListener('click', refreshSummary));
+  refreshSummary();
 
   // Real field validation — not just "is it empty," but "does it look real"
   const validators = {
