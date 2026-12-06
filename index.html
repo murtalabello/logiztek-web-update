@@ -1,21 +1,21 @@
 <!doctype html>
-<!-- Logiztek homepage 2026-10-11: Gbolahan's unified version (showcase at top, color-coded cards) -->
+<!-- Logiztek homepage 2026-12-06: polish pass + Hardware/Equipment and Growth sections -->
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="light dark" />
-  <meta name="description" content="Logiztek provides cloud engineering, DevSecOps, IT infrastructure support, monthly bookkeeping, payroll support and Medicaid cost reporting." />
+  <meta name="description" content="Logiztek provides cloud engineering, DevSecOps, IT infrastructure support, monthly bookkeeping, payroll support, Medicaid cost reporting, enterprise IT equipment sourcing, and small-business growth support — scoped for projects of any size." />
   <link rel="icon" href="data:," />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <title>Logiztek — Cloud Systems + Clear Books</title>
-  
+
   <style>
     :root {
       color-scheme: light dark;
-      
+
       /* Base Colors */
       --paper: #f5f7f5;
       --surface: #ffffff;
@@ -23,24 +23,24 @@
       --muted: #52605a;
       --line: #cfd7d2;
       --line-strong: #aebcb6;
-      
+
       /* Cloud / IT Theme */
       --cloud: #007f73;
       --cloud-strong: #005c54;
       --cloud-soft: #d8f3ed;
       --cloud-ink: #063b36;
-      
+
       /* Bookkeeping Theme */
       --books: #bb4b18;
       --books-strong: #87310d;
       --books-soft: #ffe5d2;
       --books-ink: #4d1c08;
-      
+
       /* Accents */
       --dark: #0a1713;
       --dark-surface: #10211b;
       --cream: #fff8ef;
-      
+
       --shadow: 0 18px 52px rgba(14, 35, 27, .11);
       --shadow-hover: 0 24px 64px rgba(14, 35, 27, .18);
     }
@@ -53,21 +53,21 @@
         --muted: #aebdb6;
         --line: #2b3e37;
         --line-strong: #43574f;
-        
+
         --cloud: #76e0cb;
         --cloud-strong: #a8efdf;
         --cloud-soft: #123f37;
         --cloud-ink: #e6fff9;
-        
+
         --books: #ff9a63;
         --books-strong: #ffc09b;
         --books-soft: #4b2616;
         --books-ink: #fff2e9;
-        
+
         --dark: #06100d;
         --dark-surface: #0a1713;
         --cream: #180f0a;
-        
+
         --shadow: 0 18px 52px rgba(0, 0, 0, .35);
         --shadow-hover: 0 24px 64px rgba(0, 0, 0, .5);
       }
@@ -87,13 +87,13 @@
       text-rendering: optimizeLegibility;
       -webkit-font-smoothing: antialiased;
     }
-    
+
     a { color: inherit; transition: color 0.2s ease; }
     button, a { -webkit-tap-highlight-color: transparent; }
     a:focus-visible, button:focus-visible { outline: 3px solid var(--cloud); outline-offset: 4px; }
-    
+
     .shell { width: min(1200px, calc(100% - 48px)); margin-inline: auto; }
-    
+
     /* Typography Utilities */
     .eyebrow {
       font: 600 11px/1.2 "IBM Plex Mono", monospace;
@@ -131,7 +131,7 @@
     nav a { text-decoration: none; font-size: 14px; font-weight: 600; }
     nav > a:nth-child(1):hover { color: var(--cloud); }
     nav > a:nth-child(2):hover { color: var(--books); }
-    
+
     .header-socials {
       display: flex;
       align-items: center;
@@ -214,9 +214,9 @@
     .duo-mark:hover {
       transform: perspective(1000px) rotateY(0deg) rotateX(0deg) scale(1.02);
     }
-    .mark-half { 
-      display: grid; place-items: center; 
-      position: relative; 
+    .mark-half {
+      display: grid; place-items: center;
+      position: relative;
     }
     .mark-half svg { width: 55%; height: 55%; z-index: 2; }
     .mark-half.cloud { background: var(--cloud); color: #fff; }
@@ -243,7 +243,7 @@
     }
     .manifesto p { margin: 0; color: #b8c9c2; font-size: 15px; font-weight: 500; max-width: 600px; }
     .manifesto strong { font-size: 14px; letter-spacing: .08em; font-family: "IBM Plex Mono", monospace; }
-    
+
     .signal { display: flex; gap: 6px; }
     .signal i { width: 8px; height: 8px; display: block; border-radius: 50%; }
     .signal i:nth-child(1) { background: var(--cloud); }
@@ -251,39 +251,39 @@
     .signal i:nth-child(3) { background: var(--muted); }
 
     /* Tracks & Floating Video Backgrounds */
-    .track { 
-      position: relative; 
-      padding: clamp(80px, 10vw, 140px) 0; 
-      overflow: hidden; 
+    .track {
+      position: relative;
+      padding: clamp(80px, 10vw, 140px) 0;
+      overflow: hidden;
     }
     .track.cloud-track { background: var(--surface); }
     .track.books-track { background: var(--cream); }
-    
+
     .track > .shell { position: relative; z-index: 2; }
-    
+
     /* Foolproof video background implementation */
     .video-bg {
-      position: absolute; 
-      inset: 0; 
+      position: absolute;
+      inset: 0;
       z-index: 0;
       pointer-events: none;
       overflow: hidden;
     }
     .video-bg video {
-      width: 100%; 
-      height: 100%; 
+      width: 100%;
+      height: 100%;
       object-fit: cover;
       opacity: 0.22; /* Controls video visibility directly */
       animation: floatSlowly 30s ease-in-out infinite alternate;
       transform: scale(1.1);
     }
-    
+
     @media (prefers-color-scheme: dark) {
-      .video-bg video { 
+      .video-bg video {
         opacity: 0.15; /* Dimmer for dark mode readability */
       }
     }
-    
+
     @keyframes floatSlowly {
       0% { transform: scale(1.1) translate(0, 0); }
       100% { transform: scale(1.15) translate(-1.5%, 1.5%); }
@@ -309,23 +309,23 @@
       letter-spacing: -.04em;
     }
     .track-heading p { margin: 0; color: var(--muted); font-size: 18px; line-height: 1.6; }
-    
+
     .cloud-track .eyebrow::before { background: var(--cloud); }
     .books-track .eyebrow::before { background: var(--books); }
 
     /* Marquees */
-    .marquee { 
-      overflow: hidden; border-block: 1px solid var(--line); margin-bottom: 80px; 
-      position: relative; z-index: 2; 
+    .marquee {
+      overflow: hidden; border-block: 1px solid var(--line); margin-bottom: 80px;
+      position: relative; z-index: 2;
     }
     .cloud-track .marquee { background: var(--paper); }
     .books-track .marquee { background: var(--surface); }
-    
+
     .marquee-track { width: max-content; display: flex; animation: marquee 35s linear infinite; }
     .marquee-group { display: flex; align-items: center; }
-    .marquee-item { 
-      display: flex; align-items: center; gap: 24px; padding: 20px 24px; 
-      color: var(--muted); font: 600 13px/1 "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: .06em; 
+    .marquee-item {
+      display: flex; align-items: center; gap: 24px; padding: 20px 24px;
+      color: var(--muted); font: 600 13px/1 "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: .06em;
     }
     .cloud-track .marquee-item::after { content: "✦"; color: var(--cloud); font-size: 16px; }
     .books-track .marquee-item::after { content: "✦"; color: var(--books); font-size: 16px; }
@@ -347,7 +347,7 @@
       justify-content: space-between;
       min-height: 260px;
     }
-    
+
     /* Cloud Card Colors */
     .cloud-track .service-card:nth-child(1) { --service-bg: #006e64; }
     .cloud-track .service-card:nth-child(2) { --service-bg: #155b9a; }
@@ -356,7 +356,7 @@
     .cloud-track .service-card:nth-child(5) { --service-bg: #8a5912; }
     .cloud-track .service-card:nth-child(6) { --service-bg: #276448; }
     .cloud-track .service-card:nth-child(7) { --service-bg: #08766b; }
-    
+
     /* Books Card Colors */
     .books-track .service-card:nth-child(1) { --service-bg: #a8471c; }
     .books-track .service-card:nth-child(2) { --service-bg: #7d4b16; }
@@ -407,22 +407,22 @@
     }
     .contact-dialog:target { display: grid; animation: fadeIn 0.3s ease; }
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-    
+
     .contact-card {
-      width: min(640px, 100%); max-height: calc(100dvh - 48px); overflow-y: auto; 
+      width: min(640px, 100%); max-height: calc(100dvh - 48px); overflow-y: auto;
       padding: clamp(32px, 5vw, 56px);
-      background: var(--surface); color: var(--ink); 
+      background: var(--surface); color: var(--ink);
       border-radius: 12px; box-shadow: 0 24px 80px rgba(0,0,0,0.4);
     }
     .cloud-path .contact-card { border-top: 6px solid var(--cloud); }
     .book-path .contact-card { border-top: 6px solid var(--books); }
-    
+
     .contact-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
     .contact-card h2 { margin: 0 0 10px; font-size: clamp(32px, 5vw, 48px); line-height: 1.05; letter-spacing: -.04em; }
     .contact-card > p { margin: 0; color: var(--muted); font-size: 16px; }
-    
+
     .contact-close {
-      width: 40px; height: 40px; display: grid; place-items: center; 
+      width: 40px; height: 40px; display: grid; place-items: center;
       border: 1px solid var(--line-strong); border-radius: 50%;
       color: var(--muted); text-decoration: none; font-size: 24px;
       transition: all .2s ease;
@@ -435,30 +435,30 @@
     .form-field { display: grid; gap: 8px; }
     .form-field label { font: 600 11px/1 "IBM Plex Mono", monospace; letter-spacing: .05em; text-transform: uppercase; color: var(--ink); }
     .form-field input, .form-field textarea {
-      width: 100%; padding: 14px 16px; 
+      width: 100%; padding: 14px 16px;
       border: 1px solid var(--line-strong); border-radius: 6px;
       background: var(--paper); color: var(--ink); font: inherit; transition: border-color .2s, box-shadow .2s;
     }
     .form-field textarea { min-height: 120px; resize: vertical; }
-    
-    .cloud-path .form-field input:focus, .cloud-path .form-field textarea:focus { 
-      border-color: var(--cloud); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--cloud) 20%, transparent); 
+
+    .cloud-path .form-field input:focus, .cloud-path .form-field textarea:focus {
+      border-color: var(--cloud); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--cloud) 20%, transparent);
     }
-    .book-path .form-field input:focus, .book-path .form-field textarea:focus { 
-      border-color: var(--books); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--books) 20%, transparent); 
+    .book-path .form-field input:focus, .book-path .form-field textarea:focus {
+      border-color: var(--books); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--books) 20%, transparent);
     }
-    
+
     .form-field input.is-invalid, .form-field textarea.is-invalid { border-color: #d32f2f; }
     .field-error { min-height: 18px; margin: 0; color: #d32f2f; font-size: 13px; }
     .honeypot { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; clip-path: inset(50%) !important; white-space: nowrap !important; }
     .form-submit { width: 100%; border: none; font-size: 16px; padding: 18px; }
     .form-submit:disabled { opacity: .7; cursor: wait; }
-    
+
     .form-note { margin: 0; color: var(--muted); font-size: 14px; }
     .form-note.is-error { color: #d32f2f; }
     .cloud-path .form-note.is-success { color: var(--cloud); font-weight: 700; }
     .book-path .form-note.is-success { color: var(--books); font-weight: 700; }
-    
+
     .contact-success { display: none; margin-top: 30px; padding: 30px; border-radius: 8px; }
     .cloud-path .contact-success { background: var(--cloud-soft); color: var(--cloud-ink); border-left: 4px solid var(--cloud); }
     .book-path .contact-success { background: var(--books-soft); color: var(--books-ink); border-left: 4px solid var(--books); }
@@ -468,11 +468,11 @@
     .contact-form.is-complete + .contact-success { display: block; }
 
     /* Footer */
-    footer { 
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; 
-      padding: 30px 0; border-top: 1px solid var(--line); color: var(--muted); font: 500 13px/1.4 "IBM Plex Mono", monospace; 
+    footer {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;
+      padding: 30px 0; border-top: 1px solid var(--line); color: var(--muted); font: 500 13px/1.4 "IBM Plex Mono", monospace;
     }
-    .footer-nav { display: flex; gap: 20px; }
+    .footer-nav { display: flex; flex-wrap: wrap; gap: 20px; }
     footer a:hover { color: var(--ink); }
 
     /* Responsive */
@@ -498,16 +498,158 @@
       footer { flex-direction: column; text-align: center; justify-content: center; }
       .footer-nav { justify-content: center; flex-wrap: wrap; }
     }
+
+    /* ==========================================================
+       Polish pass additions (Dec 2026): sticky nav, card hover,
+       scroll-reveal, hero sub-nav, plus two new theme palettes
+       for the Equipment and Growth sections.
+       ========================================================== */
+
+    /* New theme: Equipment (steel blue) */
+    :root {
+      --equip: #2f6fb0;
+      --equip-strong: #1f4f87;
+      --equip-soft: #d9e8f7;
+      --equip-ink: #0d2d4a;
+
+      --growth: #7c5cbf;
+      --growth-strong: #5b3f93;
+      --growth-soft: #ece4fb;
+      --growth-ink: #2c1b4d;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --equip: #7db8ea;
+        --equip-strong: #aed3f5;
+        --equip-soft: #153a57;
+        --equip-ink: #e8f3fd;
+
+        --growth: #c7aef0;
+        --growth-strong: #e0cefb;
+        --growth-soft: #3a2a5c;
+        --growth-ink: #f3ecfd;
+      }
+    }
+
+    /* Sticky, blurred topbar for a longer page */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--paper) 86%, transparent);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+    }
+    /* Keep anchor-jump targets clear of the sticky header */
+    main section[id] { scroll-margin-top: 108px; }
+    @media (max-width: 600px) {
+      main section[id] { scroll-margin-top: 190px; }
+    }
+    nav > a:nth-child(3):hover { color: var(--equip); }
+    nav > a:nth-child(4):hover { color: var(--growth); }
+
+    /* Hero sub-nav teaser line */
+    .hero-subnav {
+      margin: 18px 0 0;
+      font: 600 13px/1.6 "IBM Plex Mono", monospace;
+      color: var(--muted);
+    }
+    .hero-subnav a { text-decoration: underline; text-underline-offset: 3px; }
+    .hero-subnav a:hover { color: var(--cloud); }
+
+    /* Card lift on hover */
+    .service-card { transition: transform .25s ease, box-shadow .25s ease; }
+    .service-card:hover { transform: translateY(-6px); box-shadow: 0 22px 46px rgba(0,0,0,.22); }
+    .button.secondary-btn:hover { transform: translateY(-2px); }
+
+    /* Scroll reveal */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.is-visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* "Coming soon" badge */
+    .badge-soon {
+      display: inline-flex; align-items: center; gap: 8px;
+      font: 700 11px/1 "IBM Plex Mono", monospace; letter-spacing: .06em; text-transform: uppercase;
+      padding: 8px 14px; border-radius: 999px; margin-bottom: 18px;
+    }
+    .equip-track .badge-soon { color: var(--equip-ink); background: var(--equip-soft); }
+    .growth-track .badge-soon { color: var(--growth-ink); background: var(--growth-soft); }
+
+    /* Equipment track */
+    .track.equip-track { background: var(--paper); }
+    .equip-track .eyebrow::before { background: var(--equip); }
+    .equip-track .marquee { background: var(--surface); }
+    .equip-track .marquee-item::after { content: "✦"; color: var(--equip); font-size: 16px; }
+    .equip-track .service-card:nth-child(1) { --service-bg: #1f4f87; }
+    .equip-track .service-card:nth-child(2) { --service-bg: #2f6fb0; }
+    .equip-track .service-card:nth-child(3) { --service-bg: #33607e; }
+    .equip-track .service-card:nth-child(4) { --service-bg: #415a77; }
+    .button.equip-btn { background: var(--equip); color: #fff; }
+    .equip-path .contact-card { border-top: 6px solid var(--equip); }
+    .equip-path .form-field input:focus, .equip-path .form-field textarea:focus {
+      border-color: var(--equip); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--equip) 20%, transparent);
+    }
+    .equip-path .form-note.is-success { color: var(--equip); font-weight: 700; }
+    .equip-path .contact-success { background: var(--equip-soft); color: var(--equip-ink); border-left: 4px solid var(--equip); }
+
+    /* Growth track */
+    .track.growth-track { background: var(--surface); }
+    .growth-track .eyebrow::before { background: var(--growth); }
+    .growth-track .marquee { background: var(--paper); }
+    .growth-track .marquee-item::after { content: "✦"; color: var(--growth); font-size: 16px; }
+    .growth-track .service-card:nth-child(1) { --service-bg: #5b3f93; }
+    .growth-track .service-card:nth-child(2) { --service-bg: #7c5cbf; }
+    .growth-track .service-card:nth-child(3) { --service-bg: #6a4a9e; }
+    .growth-track .service-card:nth-child(4) { --service-bg: #4d3570; }
+    .button.growth-btn { background: var(--growth); color: #fff; }
+    .growth-path .contact-card { border-top: 6px solid var(--growth); }
+    .growth-path .form-field input:focus, .growth-path .form-field textarea:focus {
+      border-color: var(--growth); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--growth) 20%, transparent);
+    }
+    .growth-path .form-note.is-success { color: var(--growth); font-weight: 700; }
+    .growth-path .contact-success { background: var(--growth-soft); color: var(--growth-ink); border-left: 4px solid var(--growth); }
+
+    /* Soft animated wash behind the two placeholder sections (no video, keeps them light) */
+    .track.equip-track::before, .track.growth-track::before {
+      content: ""; position: absolute; inset: -10%; z-index: 0; pointer-events: none;
+      filter: blur(40px); opacity: .55;
+      animation: washDrift 26s ease-in-out infinite alternate;
+    }
+    .track.equip-track::before {
+      background:
+        radial-gradient(45% 45% at 20% 20%, var(--equip-soft), transparent 70%),
+        radial-gradient(40% 40% at 80% 70%, var(--equip-soft), transparent 70%);
+    }
+    .track.growth-track::before {
+      background:
+        radial-gradient(45% 45% at 80% 15%, var(--growth-soft), transparent 70%),
+        radial-gradient(40% 40% at 15% 75%, var(--growth-soft), transparent 70%);
+    }
+    @keyframes washDrift {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(2%, -2%) scale(1.08); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .track.equip-track::before, .track.growth-track::before { animation: none; }
+    }
+
+    @media (max-width: 600px) {
+      nav { row-gap: 12px; }
+    }
   </style>
 </head>
 <body id="top">
-  
+
   <header class="shell topbar">
-    <a class="tagline" href="#top">Logiztek. Two disciplines.</a>
+    <a class="tagline" href="#top">Logiztek. Built to scale.</a>
     <nav aria-label="Primary navigation">
-      <a href="#cloud">Cloud &amp; IT Infrastructure</a>
+      <a href="#cloud">Cloud &amp; IT</a>
       <a href="#bookkeeping">Bookkeeping</a>
-      <a href="#contact-cloud">Contact</a>
+      <a href="#equipment">Equipment</a>
+      <a href="#growth">Growth</a>
       <span class="header-socials" aria-label="Follow Logiztek">
         <a class="social-link whatsapp" href="https://whatsapp.com/channel/0029Vb7V7QNIHphKqlEUrF14" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
           <svg viewBox="0 0 24 24"><path d="M12.04 2a9.84 9.84 0 0 0-8.46 14.86L2.05 22l5.28-1.49A9.98 9.98 0 0 0 12.04 22 9.96 9.96 0 0 0 22 12.04 10 10 0 0 0 12.04 2Zm0 18.3a8.26 8.26 0 0 1-4.21-1.15l-.3-.18-3.13.88.89-3.05-.2-.32A8.18 8.18 0 0 1 3.78 12a8.27 8.27 0 1 1 8.26 8.3Zm4.53-6.19c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.57.12-.16.25-.64.8-.78.97-.14.16-.29.18-.54.06-1.47-.73-2.43-1.3-3.4-2.96-.26-.44.26-.41.73-1.36.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.57-.43h-.48c-.16 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.75 1.58.68 2.2.74 2.99.62.48-.07 1.47-.6 1.68-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg>
@@ -530,13 +672,14 @@
       </div>
       <div class="hero-content">
         <h1 id="hero-title">Two disciplines. <span class="steady">One steady business.</span></h1>
-        <p>IT infrastructure that runs reliably. Books that stay clean. Each service has its own dedicated focus, specialist team, and clear next step.</p>
+        <p>IT infrastructure that runs reliably. Books that stay clean. Each service has its own dedicated focus, specialist team, and clear next step — scoped the same way for a single project or a standing contract.</p>
         <div class="actions">
           <a class="button cloud-btn" href="#cloud">Cloud &amp; IT Infrastructure <span aria-hidden="true">↓</span></a>
           <a class="button books-btn" href="#bookkeeping">Bookkeeping <span aria-hidden="true">↓</span></a>
         </div>
+        <p class="hero-subnav">Also underway: <a href="#equipment">hardware &amp; equipment sourcing</a> and <a href="#growth">small-business growth support</a>.</p>
       </div>
-      
+
       <div class="hero-aside">
         <div class="duo-mark" aria-label="Cloud and bookkeeping service emblem">
           <div class="mark-half cloud">
@@ -559,7 +702,7 @@
     <section class="manifesto" aria-label="Approach">
       <div class="shell">
         <div class="signal" aria-hidden="true"><i></i><i></i><i></i></div>
-        <p>Serious systems work and day-to-day financial clarity, without blending one discipline into the other. Practical partners for modern operators.</p>
+        <p>Serious systems work and day-to-day financial clarity, scoped for a single project or a multi-year contract, without blending one discipline into the other. Practical partners for operators of any size.</p>
         <strong>BUILD SMART. RUN STEADY.</strong>
       </div>
     </section>
@@ -574,13 +717,13 @@
       </div>
 
       <div class="shell">
-        <div class="track-heading">
+        <div class="track-heading reveal">
           <div>
             <div class="eyebrow">For Your IT Infrastructure</div>
             <h2>Infrastructure, delivery &amp; support.</h2>
           </div>
           <div>
-            <p>From first architecture decisions to the platform your team depends on every day, this side of Logiztek is built around securing and managing your entire IT infrastructure. We build pipelines and security so your team can focus on the product, not the systems underneath it.</p>
+            <p>From first architecture decisions to the platform your team depends on every day, this side of Logiztek is built around securing and managing your entire IT infrastructure. We build pipelines and security so your team can focus on the product, not the systems underneath it. Scoped the same way whether it's a short-term project, a standing managed-services contract, or a multi-year engagement.</p>
           </div>
         </div>
 
@@ -595,7 +738,7 @@
           </div>
         </div>
 
-        <div class="services-grid">
+        <div class="services-grid reveal">
           <article class="service-card">
             <span class="num">01</span>
             <h3>Cloud Architecture</h3>
@@ -642,10 +785,10 @@
           </article>
         </div>
 
-        <div class="cta-banner">
+        <div class="cta-banner reveal">
           <div>
             <h3>Have an IT infrastructure that needs steadying?</h3>
-            <p>Reach out to discuss architecture, pipelines, or IT support.</p>
+            <p>Reach out to discuss architecture, pipelines, or IT support — for a single project or an ongoing contract.</p>
           </div>
           <div class="actions">
             <a class="button cloud-btn" href="https://logiztek.com/project">Start a project <span aria-hidden="true">→</span></a>
@@ -666,13 +809,13 @@
       </div>
 
       <div class="shell">
-        <div class="track-heading">
+        <div class="track-heading reveal">
           <div>
             <div class="eyebrow">For Bookkeeping Needs</div>
             <h2>Clean records, clear decisions.</h2>
           </div>
           <div>
-            <p>Straightforward monthly bookkeeping for small businesses and Medicaid providers — clean books, clear numbers, explained in plain language. Consistent bookkeeping gives owners a dependable picture of the business.</p>
+            <p>Straightforward monthly bookkeeping for small businesses and Medicaid providers — clean books, clear numbers, explained in plain language. Consistent bookkeeping gives owners a dependable picture of the business, whether that's one entity or several, under one engagement or a larger standing contract.</p>
           </div>
         </div>
 
@@ -687,7 +830,7 @@
           </div>
         </div>
 
-        <div class="services-grid">
+        <div class="services-grid reveal">
           <article class="service-card">
             <span class="num">01</span>
             <h3>Monthly Bookkeeping</h3>
@@ -733,7 +876,7 @@
           </article>
         </div>
 
-        <div class="cta-banner">
+        <div class="cta-banner reveal">
           <div>
             <h3>Want your books off your plate?</h3>
             <p>Let's get your financials categorized, reconciled, and tax-ready.</p>
@@ -741,6 +884,158 @@
           <div class="actions">
             <a class="button books-btn" href="https://logiztek.com/start">Start onboarding <span aria-hidden="true">→</span></a>
             <a class="button secondary-btn" href="#contact-bookkeeping">Get in touch</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Equipment Track (coming soon) -->
+    <section class="track equip-track" id="equipment">
+      <div class="shell">
+        <div class="track-heading reveal">
+          <div>
+            <div class="eyebrow">Hardware &amp; Equipment</div>
+            <span class="badge-soon">Launching soon · Early access</span>
+            <h2>Heavy IT equipment, sourced and ready.</h2>
+          </div>
+          <div>
+            <p>We're building out a hardware and equipment arm of Logiztek — servers, networking gear, storage, and the infrastructure that goes with it — for teams who'd rather have one partner line up the equipment and the people managing it. Join the early access list and we'll reach out directly once sourcing opens.</p>
+          </div>
+        </div>
+
+        <div class="marquee">
+          <div class="marquee-track">
+            <div class="marquee-group">
+              <span class="marquee-item">Servers</span><span class="marquee-item">Networking</span><span class="marquee-item">Storage &amp; Backup</span><span class="marquee-item">Racks &amp; Power</span><span class="marquee-item">Decommission &amp; Trade-In</span><span class="marquee-item">Procurement Support</span>
+            </div>
+            <div class="marquee-group" aria-hidden="true">
+              <span class="marquee-item">Servers</span><span class="marquee-item">Networking</span><span class="marquee-item">Storage &amp; Backup</span><span class="marquee-item">Racks &amp; Power</span><span class="marquee-item">Decommission &amp; Trade-In</span><span class="marquee-item">Procurement Support</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="services-grid reveal">
+          <article class="service-card">
+            <span class="num">01</span>
+            <h3>Compute &amp; Server Hardware</h3>
+            <p>Enterprise servers and compute nodes sourced for the workloads you're actually running — new, refurbished, or somewhere in between.</p>
+          </article>
+          <article class="service-card">
+            <span class="num">02</span>
+            <h3>Networking &amp; Security Appliances</h3>
+            <p>Switches, firewalls, and the networking layer underneath it all, specified to match your architecture.</p>
+          </article>
+          <article class="service-card">
+            <span class="num">03</span>
+            <h3>Storage &amp; Backup Systems</h3>
+            <p>Storage arrays and backup hardware scoped for how much data you actually need to keep safe.</p>
+          </article>
+          <article class="service-card">
+            <span class="num">04</span>
+            <h3>Decommission, Resale &amp; Trade-In</h3>
+            <p>Retiring old hardware? We help assess, decommission, and recover value from equipment you no longer need.</p>
+          </article>
+          <article class="service-card feature">
+            <div class="content">
+              <span class="num">05</span>
+              <h3>Early Access List</h3>
+              <p>Hardware sourcing is launching soon. Get on the early access list and we'll reach out directly once it's live — no spam, no sales calls until you ask for one.</p>
+            </div>
+            <div class="emblem" aria-hidden="true">
+              <svg viewBox="0 0 220 220" fill="none" stroke="currentColor" stroke-width="7">
+                <rect x="36" y="30" width="148" height="34" rx="4"/>
+                <rect x="36" y="76" width="148" height="34" rx="4"/>
+                <rect x="36" y="122" width="148" height="34" rx="4"/>
+                <circle cx="54" cy="47" r="5"/>
+                <circle cx="54" cy="93" r="5"/>
+                <circle cx="54" cy="139" r="5"/>
+                <path d="M36 178h148"/>
+              </svg>
+            </div>
+          </article>
+        </div>
+
+        <div class="cta-banner reveal">
+          <div>
+            <h3>Need equipment lined up for an upcoming project?</h3>
+            <p>Tell us what you're planning and we'll reach out as soon as sourcing opens.</p>
+          </div>
+          <div class="actions">
+            <a class="button equip-btn" href="#contact-equipment">Join early access <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Growth Track -->
+    <section class="track growth-track" id="growth">
+      <div class="shell">
+        <div class="track-heading reveal">
+          <div>
+            <div class="eyebrow">For Small Business Owners</div>
+            <h2>Growth support, built for operators.</h2>
+          </div>
+          <div>
+            <p>Beyond infrastructure and books, Logiztek supports small business owners directly — practical training and guidance on getting financially organized and investment-ready, for businesses building locally and reaching into international markets.</p>
+          </div>
+        </div>
+
+        <div class="marquee">
+          <div class="marquee-track">
+            <div class="marquee-group">
+              <span class="marquee-item">Business Training</span><span class="marquee-item">Financial Readiness</span><span class="marquee-item">Grant &amp; Funding Guidance</span><span class="marquee-item">Government Contracting</span><span class="marquee-item">International Expansion</span><span class="marquee-item">Mentorship</span>
+            </div>
+            <div class="marquee-group" aria-hidden="true">
+              <span class="marquee-item">Business Training</span><span class="marquee-item">Financial Readiness</span><span class="marquee-item">Grant &amp; Funding Guidance</span><span class="marquee-item">Government Contracting</span><span class="marquee-item">International Expansion</span><span class="marquee-item">Mentorship</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="services-grid reveal">
+          <article class="service-card">
+            <span class="num">01</span>
+            <h3>Business Training &amp; Workshops</h3>
+            <p>Practical sessions on running the business side of a business — operations, financial literacy, and the systems that keep a small business organized as it grows.</p>
+          </article>
+          <article class="service-card">
+            <span class="num">02</span>
+            <h3>Financial Readiness Guidance</h3>
+            <p>Help getting your financials, records, and documentation in shape for lenders, investors, or grant applications — readiness work, not a financial product.</p>
+          </article>
+          <article class="service-card">
+            <span class="num">03</span>
+            <h3>Government &amp; Grant Contracting Support</h3>
+            <p>Guidance on public-sector and grant-funded opportunities, from eligibility basics to getting your paperwork and bookkeeping audit-ready.</p>
+          </article>
+          <article class="service-card">
+            <span class="num">04</span>
+            <h3>International Market Readiness</h3>
+            <p>Support for businesses expanding beyond their home market — the financial and operational groundwork that cross-border growth requires.</p>
+          </article>
+          <article class="service-card feature">
+            <div class="content">
+              <span class="num">05</span>
+              <h3>Built for owners, not spectators</h3>
+              <p>This is hands-on support for small business owners ready to grow — locally and internationally — not generic advice. Reach out to see where you stand.</p>
+            </div>
+            <div class="emblem" aria-hidden="true">
+              <svg viewBox="0 0 220 220" fill="none" stroke="currentColor" stroke-width="7">
+                <path d="M30 186V140M76 186V104M122 186V66M168 186V30"/>
+                <path d="M26 186h168"/>
+              </svg>
+            </div>
+          </article>
+        </div>
+
+        <div class="cta-banner reveal">
+          <div>
+            <h3>Ready to get your business growth-ready?</h3>
+            <p>Tell us where you are and what you're working toward.</p>
+          </div>
+          <div class="actions">
+            <a class="button growth-btn" href="#contact-growth">Start the conversation <span aria-hidden="true">→</span></a>
           </div>
         </div>
 
@@ -759,7 +1054,7 @@
           <a class="contact-close" href="#cloud" aria-label="Close modal">&times;</a>
         </div>
         <p>Tell us what you are building, migrating, securing or trying to steady across your IT infrastructure. We’ll respond by email or phone. Prefer to talk? Call us at <a href="tel:+14697269610">(469) 726-9610</a>.</p>
-        
+
         <form class="contact-form" data-contact-form data-service="Cloud &amp; IT" novalidate>
           <div class="form-row">
             <div class="form-field">
@@ -808,7 +1103,7 @@
           <a class="contact-close" href="#bookkeeping" aria-label="Close modal">&times;</a>
         </div>
         <p>Tell us where your books stand and what you need help with. We’ll respond promptly. Prefer to talk? Call us at <a href="tel:+14697269610">(469) 726-9610</a>.</p>
-        
+
         <form class="contact-form" data-contact-form data-service="Bookkeeping" novalidate>
           <div class="form-row">
             <div class="form-field">
@@ -845,6 +1140,104 @@
         </div>
       </div>
     </section>
+
+    <!-- Equipment Contact Modal -->
+    <section class="contact-dialog equip-path" id="contact-equipment" role="dialog" aria-modal="true" aria-labelledby="contact-equipment-title">
+      <div class="contact-card">
+        <div class="contact-card-head">
+          <div>
+            <div class="eyebrow">Hardware &amp; Equipment — Early Access</div>
+            <h2 id="contact-equipment-title">Get on the list.</h2>
+          </div>
+          <a class="contact-close" href="#equipment" aria-label="Close modal">&times;</a>
+        </div>
+        <p>Tell us what kind of equipment you're planning for and when. We’ll reach out as soon as sourcing opens — no obligation. Prefer to talk? Call us at <a href="tel:+14697269610">(469) 726-9610</a>.</p>
+
+        <form class="contact-form" data-contact-form data-service="Equipment" novalidate>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="equip-name">Name</label>
+              <input id="equip-name" name="name" type="text" autocomplete="name" required />
+              <p class="field-error" data-field-error="name" aria-live="polite"></p>
+            </div>
+            <div class="form-field">
+              <label for="equip-phone">Phone</label>
+              <input id="equip-phone" name="phone" type="tel" autocomplete="tel" />
+              <p class="field-error" data-field-error="phone" aria-live="polite"></p>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="equip-email">Email</label>
+            <input id="equip-email" name="email" type="email" autocomplete="email" required />
+            <p class="field-error" data-field-error="email" aria-live="polite"></p>
+          </div>
+          <div class="form-field">
+            <label for="equip-message">Message Details</label>
+            <textarea id="equip-message" name="message" required placeholder="What equipment are you planning for, and roughly when?"></textarea>
+            <p class="field-error" data-field-error="message" aria-live="polite"></p>
+          </div>
+          <div class="honeypot" aria-hidden="true">
+            <label for="equip-website">Website</label>
+            <input id="equip-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+          <button class="button equip-btn form-submit" type="submit">Join Early Access &rarr;</button>
+          <p class="form-note" data-form-note aria-live="polite"></p>
+        </form>
+        <div class="contact-success" role="status">
+          <h3>You're on the list.</h3>
+          <p>Thanks — we’ll reach out as soon as hardware sourcing opens.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Growth Contact Modal -->
+    <section class="contact-dialog growth-path" id="contact-growth" role="dialog" aria-modal="true" aria-labelledby="contact-growth-title">
+      <div class="contact-card">
+        <div class="contact-card-head">
+          <div>
+            <div class="eyebrow">Small Business Growth Inquiry</div>
+            <h2 id="contact-growth-title">Let’s talk growth.</h2>
+          </div>
+          <a class="contact-close" href="#growth" aria-label="Close modal">&times;</a>
+        </div>
+        <p>Tell us about your business and what kind of support you're looking for — training, financial readiness, or expansion. We’ll respond directly. Prefer to talk? Call us at <a href="tel:+14697269610">(469) 726-9610</a>.</p>
+
+        <form class="contact-form" data-contact-form data-service="Growth" novalidate>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="growth-name">Name</label>
+              <input id="growth-name" name="name" type="text" autocomplete="name" required />
+              <p class="field-error" data-field-error="name" aria-live="polite"></p>
+            </div>
+            <div class="form-field">
+              <label for="growth-phone">Phone</label>
+              <input id="growth-phone" name="phone" type="tel" autocomplete="tel" />
+              <p class="field-error" data-field-error="phone" aria-live="polite"></p>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="growth-email">Email</label>
+            <input id="growth-email" name="email" type="email" autocomplete="email" required />
+            <p class="field-error" data-field-error="email" aria-live="polite"></p>
+          </div>
+          <div class="form-field">
+            <label for="growth-message">Message Details</label>
+            <textarea id="growth-message" name="message" required placeholder="Tell us about your business and what kind of support you're looking for..."></textarea>
+            <p class="field-error" data-field-error="message" aria-live="polite"></p>
+          </div>
+          <div class="honeypot" aria-hidden="true">
+            <label for="growth-website">Website</label>
+            <input id="growth-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+          <button class="button growth-btn form-submit" type="submit">Send Inquiry &rarr;</button>
+          <p class="form-note" data-form-note aria-live="polite"></p>
+        </form>
+        <div class="contact-success" role="status">
+          <h3>Message sent successfully.</h3>
+          <p>Thank you. Logiztek will reach out to talk through next steps for your business.</p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="shell">
@@ -852,6 +1245,8 @@
     <nav class="footer-nav" aria-label="Footer navigation">
       <a href="#cloud">Cloud &amp; IT Infrastructure</a>
       <a href="#bookkeeping">Bookkeeping</a>
+      <a href="#equipment">Equipment</a>
+      <a href="#growth">Growth</a>
       <a href="https://whatsapp.com/channel/0029Vb7V7QNIHphKqlEUrF14" target="_blank" rel="noopener noreferrer">WhatsApp</a>
       <a href="https://www.facebook.com/61595042666235" target="_blank" rel="noopener noreferrer">Facebook</a>
       <a href="mailto:info@logiztek.com">info@logiztek.com</a>
@@ -865,10 +1260,11 @@
       var minimumFillTime = 3000;
       var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       var forms = document.querySelectorAll('[data-contact-form]');
+      var dialogIds = ['#contact-cloud', '#contact-bookkeeping', '#contact-equipment', '#contact-growth'];
 
       function activeDialog() {
         var hash = window.location.hash;
-        if (hash !== '#contact-cloud' && hash !== '#contact-bookkeeping') return null;
+        if (dialogIds.indexOf(hash) === -1) return null;
         return document.querySelector(hash);
       }
 
@@ -1011,6 +1407,43 @@
         }
       });
       prepareDialog();
+    }());
+  </script>
+
+  <script>
+    // Lightweight scroll-reveal for section headings, grids and CTA banners.
+    // Progressive enhancement only: content is fully visible without it.
+    (function () {
+      var els = document.querySelectorAll('.reveal');
+      if (!els.length) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+        els.forEach(function (el) { el.classList.add('is-visible'); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      els.forEach(function (el) { io.observe(el); });
+    }());
+  </script>
+
+  <script>
+    // Web fonts swapping in after first paint can reflow the page enough
+    // to throw off a direct #section link. Once fonts settle, snap back
+    // to the intended section (never touches the contact-* modals).
+    (function () {
+      var hash = window.location.hash;
+      if (!hash || hash.indexOf('#contact-') === 0) return;
+      var target = document.querySelector(hash);
+      if (!target || !('fonts' in document) || !document.fonts || !document.fonts.ready) return;
+      document.fonts.ready.then(function () {
+        if (window.location.hash === hash) target.scrollIntoView({ block: 'start' });
+      });
     }());
   </script>
 </body>
