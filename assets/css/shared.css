@@ -29,7 +29,6 @@ body{
   font-family:'Inter',system-ui,sans-serif;
   line-height:1.55;
   -webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
 }
 h1,h2,h3,.wordmark{font-family:'Space Grotesk',system-ui,sans-serif;}
 .mono{font-family:'IBM Plex Mono',monospace;}
@@ -424,6 +423,56 @@ footer.site-footer{
 /* ---------- Form pages (start.html, project.html) ---------- */
 main.form-main{max-width:700px;margin:0 auto;padding:56px 6vw 100px;}
 main.form-main.wide{max-width:760px;}
+
+/* Wider two-column layout: form on the left, a sticky live-summary
+   sidebar on the right so the page doesn't feel like a narrow, empty
+   strip on anything bigger than a laptop. */
+main.form-main.with-sidebar{
+  max-width:1160px;
+  display:grid;
+  grid-template-columns:1fr 360px;
+  gap:48px;
+  align-items:start;
+}
+.form-col{min-width:0;}
+.summary-col{position:sticky; top:28px;}
+@media (max-width:960px){
+  main.form-main.with-sidebar{grid-template-columns:1fr; max-width:700px;}
+  .summary-col{display:none;}
+}
+
+.live-summary{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:26px;
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+}
+.live-summary h3{margin:0 0 4px; font-size:15px; font-weight:600;}
+.live-summary .ls-sub{margin:0 0 18px; color:var(--muted); font-size:13px;}
+.live-summary .ls-row{
+  display:flex; justify-content:space-between; align-items:baseline; gap:12px;
+  padding:11px 0; border-bottom:1px solid var(--line);
+  font-size:13.5px;
+}
+.live-summary .ls-row:last-child{border-bottom:none; padding-bottom:0;}
+.live-summary .ls-label{color:var(--muted); white-space:nowrap;}
+.live-summary .ls-value{color:var(--text); font-weight:600; text-align:right;}
+.live-summary .ls-value.is-empty{color:var(--muted); font-weight:400; font-style:italic;}
+.live-summary .ls-price-row{padding-top:16px; margin-top:4px; border-top:1px solid var(--line);}
+.live-summary .ls-price{font-family:'IBM Plex Mono',monospace; font-size:22px; font-weight:700; color:var(--text);}
+.live-summary .ls-price-unit{font-size:12px; color:var(--muted); font-weight:400;}
+
+/* Step progress */
+.step-progress{display:flex; gap:8px; margin-bottom:14px;}
+.step-progress .seg{flex:1; height:4px; border-radius:999px; background:var(--line); overflow:hidden; transition:background .25s ease;}
+.step-progress .seg.current,
+.step-progress .seg.done{background:var(--accent);}
+.step-progress-label{
+  font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--muted);
+  margin:0 0 28px; letter-spacing:.06em; text-transform:uppercase;
+}
 
 .form-view{display:none;}
 .form-view.active{display:block;}

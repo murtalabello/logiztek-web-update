@@ -96,7 +96,15 @@
   <div class="wordmark">Logi<span>z</span>tek <span class="subtitle">Bookkeeping</span></div>
 </header>
 
-<main class="form-main">
+<main class="form-main with-sidebar" id="formMain">
+<div class="form-col">
+
+  <div class="step-progress" aria-hidden="true">
+    <div class="seg current" data-step-seg="step1"></div>
+    <div class="seg" data-step-seg="step2"></div>
+    <div class="seg" data-step-seg="step3"></div>
+  </div>
+  <p class="step-progress-label" id="stepLabel">Step 1 of 3 — Tell us about the business</p>
 
   <!-- STEP 1: INTAKE -->
   <section class="form-view active" id="step1">
@@ -316,6 +324,28 @@
     <p class="hint" id="copyConfirm" style="display:none; color:var(--accent); margin-top:14px;">Copied — paste it into an email to info@logiztek.com.</p>
   </section>
 
+</div>
+<aside class="summary-col" id="summaryCol">
+  <div class="live-summary">
+    <h3>Your engagement, so far</h3>
+    <p class="ls-sub">Updates as you fill in the form.</p>
+    <div class="ls-row"><span class="ls-label">Business</span><span class="ls-value is-empty" id="lsBiz">Not yet</span></div>
+    <div class="ls-row"><span class="ls-label">Contact</span><span class="ls-value is-empty" id="lsContact">Not yet</span></div>
+    <div class="ls-row"><span class="ls-label">Entity type</span><span class="ls-value is-empty" id="lsEntity">Not yet</span></div>
+    <div class="ls-row"><span class="ls-label">Industry</span><span class="ls-value is-empty" id="lsIndustry">Not yet</span></div>
+    <div class="ls-row"><span class="ls-label">Headcount</span><span class="ls-value is-empty" id="lsHeadcount">Not yet</span></div>
+    <div class="ls-row"><span class="ls-label">Runs payroll</span><span class="ls-value is-empty" id="lsPayroll">Not yet</span></div>
+    <div class="ls-row ls-price-row">
+      <span class="ls-label">Plan</span>
+      <span class="ls-value is-empty" id="lsCadence">Not yet</span>
+    </div>
+    <div class="ls-row" style="border-bottom:none; padding-top:0;">
+      <span class="ls-label"></span>
+      <span><span class="ls-price is-empty" id="lsPrice">—</span><span class="ls-price-unit" id="lsPriceUnit"></span></span>
+    </div>
+  </div>
+</aside>
+
 </main>
 
 <footer class="site-footer">Logiztek Bookkeeping · info@logiztek.com · (469) 726-9610</footer>
@@ -340,14 +370,64 @@
         if(g === 'hasSoftware'){
           document.getElementById('softwareFollowup').style.display = btn.textContent.trim() === 'Yes' ? 'block' : 'none';
         }
+        refreshSummary();
       });
     });
   });
+
+  function setLS(id, value, placeholder){
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (value) { el.textContent = value; el.classList.remove('is-empty'); }
+    else { el.textContent = placeholder || 'Not yet'; el.classList.add('is-empty'); }
+  }
+  function refreshSummary(){
+    setLS('lsBiz', document.getElementById('bizName').value.trim());
+    setLS('lsContact', document.getElementById('contactName').value.trim());
+    setLS('lsEntity', state.entityType);
+    setLS('lsIndustry', state.industry);
+    setLS('lsHeadcount', state.headcount);
+    setLS('lsPayroll', state.payroll);
+    setLS('lsCadence', state.cadence);
+    const priceEl = document.getElementById('lsPrice');
+    const unitEl = document.getElementById('lsPriceUnit');
+    if (state.cadencePrice) {
+      priceEl.textContent = '$' + Number(state.cadencePrice).toLocaleString();
+      priceEl.classList.remove('is-empty');
+      unitEl.textContent = ' / ' + state.cadenceUnit;
+    } else {
+      priceEl.textContent = '—';
+      priceEl.classList.add('is-empty');
+      unitEl.textContent = '';
+    }
+  }
+  document.addEventListener('input', refreshSummary);
+  refreshSummary();
 
   function showView(id){
     document.querySelectorAll('.form-view').forEach(v => v.classList.remove('active'));
     document.getElementById(id).classList.add('active');
     window.scrollTo({top:0, behavior:'smooth'});
+
+    const order = ['step1','step2','step3'];
+    const idx = order.indexOf(id);
+    document.querySelectorAll('.step-progress .seg').forEach(seg => {
+      const segIdx = order.indexOf(seg.dataset.stepSeg);
+      seg.classList.toggle('current', segIdx === idx);
+      seg.classList.toggle('done', segIdx < idx);
+    });
+    const labels = {
+      step1: 'Step 1 of 3 — Tell us about the business',
+      step2: 'Step 2 of 3 — Review & sign',
+      step3: 'Step 3 of 3 — Confirmation'
+    };
+    const label = document.getElementById('stepLabel');
+    if (label) label.textContent = labels[id] || '';
+
+    // The live summary is most useful while filling in step 1 — step 2
+    // already shows its own full engagement summary card.
+    const formMain = document.getElementById('formMain');
+    if (formMain) formMain.classList.toggle('with-sidebar', id === 'step1');
   }
 
   // Real field validation — not just "is it empty," but "does it look real"
